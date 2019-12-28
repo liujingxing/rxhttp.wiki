@@ -22,9 +22,9 @@
 
 ## [高级功能](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能)
 
-* [自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#1、自定义Parser)
-* [自定义Param](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#2、自定义Param)
-* [自定义Converter](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#3、自定义Converter)
+* [自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#自定义Parser)
+* [自定义Param](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#自定义Param)
+* [自定义Converter](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#自定义Converter)
 
 ## [FAQ](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ)
 ## [更新日志](https://github.com/liujingxing/okhttp-RxHttp/wiki/更新日志)
