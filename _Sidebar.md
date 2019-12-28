@@ -1,4 +1,4 @@
-## [首页](https://github.com/liujingxing/okhttp-RxHttp/wiki)
+## [开始上手](https://github.com/liujingxing/okhttp-RxHttp/wiki)
 
 ## [初始化](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%88%9D%E5%A7%8B%E5%8C%96)
 
