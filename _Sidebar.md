@@ -1,5 +1,7 @@
 ## [首页](https://github.com/liujingxing/okhttp-RxHttp/wiki)
 
+## [初始化](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%88%9D%E5%A7%8B%E5%8C%96)
+
 ## [配置BaseUrl](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%85%8D%E7%BD%AEBaseUrl)
 
 ## [公共参数](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%85%AC%E5%85%B1%E5%8F%82%E6%95%B0)
