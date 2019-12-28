@@ -12,15 +12,11 @@
 
 ## [超时设置](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E8%B6%85%E6%97%B6%E8%AE%BE%E7%BD%AE)
 
+## [加解密](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%8A%A0%E8%A7%A3%E5%AF%86)
+
 ## [设置Converter](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E8%AE%BE%E7%BD%AEConverter)
 
 ## [文件上传/下载/进度监听](https://github.com/liujingxing/okhttp-RxHttp/wiki/文件上传-下载-进度监听)
-
-* [上传](https://github.com/liujingxing/okhttp-RxHttp/wiki/文件上传-下载-进度监听#上传)
-* [下载](https://github.com/liujingxing/okhttp-RxHttp/wiki/文件上传-下载-进度监听#下载)
-* [上传进度监听](https://github.com/liujingxing/okhttp-RxHttp/wiki/文件上传-下载-进度监听#上传进度监听)
-* [下载进度监听](https://github.com/liujingxing/okhttp-RxHttp/wiki/文件上传-下载-进度监听#下载进度监听)
-* [断点下载进度监听](https://github.com/liujingxing/okhttp-RxHttp/wiki/文件上传-下载-进度监听#断点下载进度监听)
 
 ## [缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/缓存策略)
 
