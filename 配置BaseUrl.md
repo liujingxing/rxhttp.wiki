@@ -1,5 +1,30 @@
+## 1、默认域名
+通过`@DefaultDomain`注解配置默认域名，如下：
 
-## 1、多域名
+```java
+public class Url {
+    @DefaultDomain //设置为默认域名
+    public static String baseUrl = "https://www.wanandroid.com/";
+}
+```
+
+## 2、动态域名
+
+现实开发中，也会有动态域名切换的需求，如域名被封、或者需要根据服务端下发的域名去配置，这对于RxHttp来说简直就是 so easy !!! 我们只需要对BaseUrl重新赋值，此时发请求便会立即生效，如下：
+```java
+//此时 url = "https://www.wanandroid.com/service/..."
+RxHttp.get("/service/...")
+    .asString()  
+    .subscribe();
+    
+Url.baseUrl = "https://www.qq.com"; //动态更改默认域名，改完立即生效，非默认域名同理
+//此时 url = "https://www.qq.com/service/..."
+RxHttp.get("/service/...")
+    .asString()  
+    .subscribe();
+```
+
+## 3、多域名
 
 现实开发中，我们经常会遇到多个域名的情况，其中1个为默认域名，其它为非默认域名，对于这种情况，RxHttp提供了`@DefaultDomain()`、`@Domain()`这两个注解来标明默认域名和非默认域名，如下：
 
@@ -46,18 +71,3 @@ RxHttp.get("/service/...")
 
 通过以上案例，可以知道，RxHttp共有3种指定域名的方式，按优先级排名分别是：手动输入域名 > 指定非默认域名 > 使用默认域名。
 
-## 2、动态域名
-
-现实开发中，也会有动态域名切换的需求，如域名被封、或者需要根据服务端下发的域名去配置，这对于RxHttp来说简直就是 so easy !!! 我们只需要对BaseUrl重新赋值，此时发请求便会立即生效，如下：
-```java
-//此时 url = "https://www.wanandroid.com/service/..."
-RxHttp.get("/service/...")
-    .asString()  
-    .subscribe();
-    
-Url.baseUrl = "https://www.qq.com"; //动态更改默认域名，改完立即生效，非默认域名同理
-//此时 url = "https://www.qq.com/service/..."
-RxHttp.get("/service/...")
-    .asString()  
-    .subscribe();
-```
