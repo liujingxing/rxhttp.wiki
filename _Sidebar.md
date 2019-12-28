@@ -10,6 +10,8 @@
 
 ## [指定请求/回调线程](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%8C%87%E5%AE%9A%E8%AF%B7%E6%B1%82%E3%80%81%E5%9B%9E%E8%B0%83%E7%BA%BF%E7%A8%8B)
 
+## [Json请求](https://github.com/liujingxing/okhttp-RxHttp/wiki/Json%E8%AF%B7%E6%B1%82)
+
 ## [关闭请求](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%85%B3%E9%97%AD%E8%AF%B7%E6%B1%82)
 
 ## [超时设置](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E8%B6%85%E6%97%B6%E8%AE%BE%E7%BD%AE)
