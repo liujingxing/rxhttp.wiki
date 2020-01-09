@@ -34,3 +34,5 @@
 
 ## [FAQ](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ)
 ## [更新日志](https://github.com/liujingxing/okhttp-RxHttp/wiki/更新日志)
+
+## [已知问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98)
