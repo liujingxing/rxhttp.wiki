@@ -1,15 +1,23 @@
-## RxHttp类没有自动生成，报红检查步骤
+## RxHttp类没有生成，检查步骤
+
+RxHttp类是注解处理器`rxhttp-compiler`通过在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解自动生成的，如果一个注解都没检索到，就不会生成RxHttp类。需要注意的事，注解处理器只会在本Module检索注解，所以，注解处理器的依赖及注解的使用要在同一个Module。
+
+检查步骤如下：
 
 1. 检查有没有依赖注解处理器
 如：annotationProcessor 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 
-2. rebuild一下项目
+2. 检查项目依赖注解处理器的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
-3. kotlin用户，要使用kapt依赖注解处理器，
-如：kapt 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+3. rebuild一下项目，到这，纯Java项目检查完毕
 
-4. kotlin用户，检查Module的build.gradle文件中，有没有导入kapt插件
-如：apply plugin: 'kotlin-kapt'
+4. kotlin用户，要使用`kapt`依赖注解处理器，并且要导入`kapt`插件，如下：
+```java
+apply plugin: 'kotlin-kapt'
+dependencies {
+   kapt 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+}
+```
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
