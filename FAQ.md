@@ -1,6 +1,6 @@
 ## 1、RxHttp类没有生成，检查步骤
 
-RxHttp类是注解处理器`rxhttp-compiler`通过在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解自动生成的，如果一个注解都没检索到，就不会生成RxHttp类。需要注意的事，注解处理器只会在本Module检索注解，所以，注解处理器的依赖及注解的使用要在同一个Module。
+RxHttp类是注解处理器`rxhttp-compiler`通过在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解自动生成的，如果一个注解都没检索到，就不会生成RxHttp类。需要注意的是，注解处理器只会在本Module检索注解，所以，注解处理器的依赖及注解的使用要在同一个Module。
 
 检查步骤如下：
 
@@ -11,7 +11,7 @@ RxHttp类是注解处理器`rxhttp-compiler`通过在本Module检索`@Override�
 
 3. rebuild一下项目，到这，纯Java项目检查完毕
 
-4. kotlin用户，要使用`kapt`依赖注解处理器，并且要导入`kapt`插件，如下：
+4. 项目集成了kotlin，要使用`kapt`关键字依赖注解处理器，并且要导入`kapt`插件，如下：
 ```java
 apply plugin: 'kotlin-kapt'
 dependencies {
