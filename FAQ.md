@@ -11,7 +11,7 @@ RxHttp类是注解处理器`rxhttp-compiler`通过在本Module检索`@Override�
 
 3. rebuild一下项目，到这，纯Java项目检查完毕
 
-4. 项目集成了kotlin，要使用`kapt`关键字依赖注解处理器，并且要导入`kapt`插件，如下：
+4. 项目集成了kotlin，请使用`kapt`关键字依赖注解处理器，并且要导入`kapt`插件，如下：
 ```java
 apply plugin: 'kotlin-kapt'
 dependencies {
