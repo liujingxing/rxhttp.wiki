@@ -1,6 +1,8 @@
-## 1、RxHttp类没有生成，检查步骤
+# 1、首次集成RxHttp，却没有RxHttp这个类？
 
-RxHttp类是注解处理器`rxhttp-compiler`通过在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解自动生成的，如果一个注解都没检索到，就不会生成RxHttp类。需要注意的是，注解处理器只会在本Module检索注解，所以，注解处理器的依赖及注解的使用要在同一个Module。
+RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`会在编译期间在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解，如果一个注解都没检索到，就不会工作，也就不会生成RxHttp类。
+
+ **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
 
 检查步骤如下：
 
@@ -9,7 +11,7 @@ RxHttp类是注解处理器`rxhttp-compiler`通过在本Module检索`@Override�
 
 2. 检查项目依赖注解处理器的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
-3. rebuild一下项目，到这，纯Java项目检查完毕
+3. rebuild一下项目(这是必须的)，到这，纯Java项目检查完毕
 
 4. 项目集成了kotlin，请使用`kapt`关键字依赖注解处理器，并且要导入`kapt`插件，如下：
 ```java
@@ -21,11 +23,33 @@ dependencies {
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
-## 2、使用了注解，没生成相关方法？
+# 2、RxHttp类存在，Android Studio却提示找不到？
+项目已经生成RxHttp类，之前也一直好好的，但As却突然提示找不到RxHttp类？如下所示：
+![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found.png)
 
-答：由于注解处理器只会在本Module检索注解，故需要在注解处理器所在的Module中使用相关注解，否则将检索不到注解，就不会生成对应方法
+出现这种情况，从目前统计的来看，全部是因为项目依赖了`ButterKnife`，但是某个地方使用不规范，比如：
 
-## 3、RxHttp支持Https吗？
+- 在A页面的@BindView注解使用了一个B页面的一个id
+
+- `@OnLongClick`注解标注的方法没有返回Boolean值
+
+等等，这些错误as并不会直接提示错误，就把锅甩给了RxHttp。
+
+**如何解决?**
+
+***对于这个问题，没啥好的解决办法，只能查看代码提交记录，看看最近都改了啥，重点查看xml文件，找出罪魁祸首。***
+
+至于as为啥不提示具体错误，这个原因我也说不来(有知道的同学可以跟我分享一下)。有人也许会问，出现这种情况，as为啥不会把锅甩给其它第三方库，偏偏甩给RxHttp，RxHttp是不是有什么缺陷，才导致这样？为此，我想说，还真不是这样，使用过`Glide`注解处理器的同学，估计有所体会，百度上搜索`GlideApp 找不到`，一搜一大把，连google自家的DataBinding都经常出现`xxx.xxx.databinding 不存在`等问题。为啥？因为它们3者有一个共同点，都使用了注解处理器，我知道的，大概就是这么个情况。
+
+# 3、使用了相关注解，没生成相关方法？
+
+***rxhttp-compiler只会在本Module检索注解，检索不到，就不会生成相关方法，故请不要在A Module依赖rxhttp-compiler，却在B Module使用注解***
+
+# 4、集成了RxHttp，却找不到`asResponse(Class<T>)`方法？
+
+答：该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
+
+# 5、RxHttp支持Https吗？
 
 答：支持，RxHttp内置默认的OkHttpClient对象，如下：
 
@@ -38,18 +62,16 @@ new OkHttpClient.Builder()
     .hostnameVerifier((hostname, session) -> true) //忽略host验证
     .build();
 ```
-## 4、RxHttp支持缓存处理吗？
+以上代码在`HttpSender`类中可以找到
+
+# 6、RxHttp支持缓存处理吗？
 
 答：支持，详情查看[缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5)
 
-## 5、RxHttp如何处理token过期的情况？
+# 7、RxHttp如何处理token过期的情况？
 
 答：token过期涉及到具体的业务逻辑，故RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看TokenInterceptor类。
 
-## 6、RxHttp支持kotlin吗？
+# 8、RxHttp如何支持多任务列表下载
 
-答：必须支持，但是依赖注解处理器时，需要使用kapt代替annotationProcessor
-
-## 7、RxHttp如何支持多任务列表下载
-
-答：在最新的Demo中，已有案例，欢迎下载Demo体验
+答：在Demo中，已有案例，欢迎下载Demo体验
