@@ -6,7 +6,7 @@
 
 ## [公共参数](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%85%AC%E5%85%B1%E5%8F%82%E6%95%B0)
 
-## [协程使用](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%8D%8F%E7%A8%8B%E4%BD%BF%E7%94%A8)
+## [协程使用](https://juejin.im/post/5e77604fe51d4527066eb81a)
 
 ## [返回自定义对象](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E8%BF%94%E5%9B%9E%E8%87%AA%E5%AE%9A%E4%B9%89%E5%AF%B9%E8%B1%A1)
 
