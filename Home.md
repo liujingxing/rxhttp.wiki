@@ -14,6 +14,8 @@ RxHttp.get("/service/...") //第一步，确定请求方式，可以选择postFo
 
 **任意请求，任意返回数据类型，皆遵循请求三部曲**
 
+![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_rxjava.jpg)
+
 
 ## get请求
 ```java
