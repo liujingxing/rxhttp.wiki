@@ -1,26 +1,25 @@
 # 1、首次集成RxHttp，却没有RxHttp这个类？
 
+ **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
+
+RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`会在编译期间在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解，如果一个注解都没检索到，就不会工作，也就不会生成RxHttp类。
+
 检查步骤如下：
 
 1. 检查有没有依赖注解处理器
 如：annotationProcessor 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 
-2. 检查项目依赖注解处理器的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
+2. 检查依赖`rxhttp-compiler`的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
 3. rebuild一下项目(这是必须的)，到这，纯Java项目检查完毕
 
-4. 项目集成了kotlin，请使用`kapt`关键字依赖注解处理器，并且要导入`kapt`插件，如下：
+4. 项目集成了kotlin，请使用`kapt`关键字依赖注解处理器，并且要导入`kotlin-kapt`插件，如下：
 ```java
 apply plugin: 'kotlin-kapt'
 dependencies {
    kapt 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
-
-
-RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`会在编译期间在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解，如果一个注解都没检索到，就不会工作，也就不会生成RxHttp类。
-
- **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
