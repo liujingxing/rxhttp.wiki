@@ -101,7 +101,7 @@ RxHttp.get("/service/...")
 
 第二种方式依赖于FragmentActivity/Fragment/ViewMode/View等环境，既切换主线程，又可绑定当前环境生命周期，做到页面销毁，自动关闭请求
 
-## 9、如何加载loading弹窗
+## 9、显示/销毁loading弹窗
 
 有两种方式，如下：
 
