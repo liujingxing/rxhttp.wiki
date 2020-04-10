@@ -1,9 +1,5 @@
 # 1、首次集成RxHttp，却没有RxHttp这个类？
 
-RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`会在编译期间在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解，如果一个注解都没检索到，就不会工作，也就不会生成RxHttp类。
-
- **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
-
 检查步骤如下：
 
 1. 检查有没有依赖注解处理器
@@ -20,6 +16,11 @@ dependencies {
    kapt 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
+
+
+RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`会在编译期间在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解，如果一个注解都没检索到，就不会工作，也就不会生成RxHttp类。
+
+ **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
@@ -49,7 +50,7 @@ dependencies {
 
 答：该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
 
-# 5、RxHttp支持Https吗？
+# 5、支持Https吗？
 
 答：支持，RxHttp内置默认的OkHttpClient对象，如下：
 
@@ -64,14 +65,10 @@ new OkHttpClient.Builder()
 ```
 以上代码在`HttpSender`类中可以找到
 
-# 6、RxHttp支持缓存处理吗？
+# 6、支持缓存处理吗？
 
 答：支持，详情查看[缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5)
 
-# 7、RxHttp如何处理token过期的情况？
+# 7、token过期，如何处理？
 
 答：token过期涉及到具体的业务逻辑，故RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看TokenInterceptor类。
-
-# 8、RxHttp如何支持多任务列表下载
-
-答：在Demo中，已有案例，欢迎下载Demo体验
