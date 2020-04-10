@@ -150,3 +150,90 @@ RxHttp.get("/service/...")
 ```
 ***注: 第二种方式，请求完成回调，仅在请求成功时才会回调，对于这种方式，一般的做法的是，自定义一个LoadingObserver类，继承于Observer类，然后订阅回调时，传入LoadingObserver对象，这样就可以做到统一显示/销毁loading弹窗***
 
+## 10、服务器返回数据不规范，导致数据解析异常
+
+大部分人服务器正常情况下返回如下格式
+```java
+{"code":200,"msg":"success","data":{}}
+```
+对于这种返回格式，异常情况下应该返回：
+```java
+{"code":100,"msg":"fail","data":null}
+//或者没有data字段
+{"code":100,"msg":"fail"}
+```
+以上是最理想的状态，正常/异常情况都能通过Gson自动解析成我们想要的对象
+
+然而大部分人异常情况下返回却是这样的
+```java
+//data是空字符串
+{"code":100,"msg":"fail","date":""}
+//或者 data是详细的错误描述
+{"code":100,"msg":"fail","date":"请求失败"}
+//甚至 data是一个数组对象
+{"code":100,"msg":"fail","date":[]}
+```
+此时，如果我们直接用Gson转换对象，肯定会报`JsonSyntaxException`异常，对于这种情况，我们只能分两步解析，如下：
+```java
+@Parser(name = "Response")
+public class ResponseParser<T> extends AbstractParser<T> {
+
+    //注意，以下两个构造方法是必须的
+    protected ResponseParser() { super(); }
+    public ResponseParser(Type type) { super(type); }
+
+    @Override
+    public T onParse(okhttp3.Response response) throws IOException {
+        //第一步，解析code、msg字段，把data当成String对象
+        final Type type = ParameterizedTypeImpl.get(Response.class, String.class);
+        Response<String> data = convert(response, type);
+        T t = null;
+        if (data.getCode() == 200) {  //假设200代表正常情况
+            //第二步，取出data字段，转换成我们想要的对象
+            t = GsonUtil.getObject(data.getData(), mType);
+        }
+        if (data.getCode() != 200) {
+            throw new ParseException(String.valueOf(data.getCode()), data.getMsg(), response);
+        }
+        return t;
+    }
+}
+```
+以上代码，我们判断了`code != 200`就抛出异常，然而有些时候，服务器会返回`{"code":200,"msg":"关注成功"}`类似没有data字段的数据，此时属于正常情况，应该走成功回调，但此时泛型`t`对象为空，我们返回空对象，RxJava会报空指针异常，因为RxJava不允许传递空对象，此时，我们可以增加一个判断，如下：
+```java
+    @Override
+    public T onParse(okhttp3.Response response) throws IOException {
+        //第一步，解析code、msg字段，把data当成String对象
+        final Type type = ParameterizedTypeImpl.get(Response.class, String.class);
+        Response<String> data = convert(response, type);
+        T t = null;
+        if (data.getCode() == 200) {  //假设200代表正常情况
+            //第二步，取出data字段，转换成我们想要的对象
+            t = GsonUtil.getObject(data.getData(), mType);
+        }
+        if (t == null && mType == String.class) {
+            //判断我们传入的泛型是String对象，就给t赋值""字符串，确保t不为null
+            t = (T) ""; 
+        }
+        if (data.getCode() != 200) {
+            throw new ParseException(String.valueOf(data.getCode()), data.getMsg(), response);
+        }
+        return t;
+    }
+```
+此时发请求，我们传入String.class对象即可，如下：
+```java
+RxHttp.get("/service/...")                                             
+    .asResponse(String.class)  //传入泛型为String.class对象                                                      
+    .subscribe(s -> {                                                  
+                                                                       
+    }, throwable -> {                                                  
+                                                                       
+    });
+```
+
+
+
+
+
+
