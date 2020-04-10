@@ -71,3 +71,34 @@ new OkHttpClient.Builder()
 ## 7、token过期，如何处理？
 
 token过期涉及到具体的业务逻辑，RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看TokenInterceptor类。
+
+## 8、如何切换主线程
+
+RxHttp默认在IO线程发请求，也默认在IO线程回调，可以通过以下两种方式将回调切换到主线程
+
+```java
+//方式1 通过RxAndroid
+RxHttp.get("/service/...")                                             
+    .asString()                                                        
+    .observeOn(AndroidSchedulers.mainThread())  //通过RxAndroid切换主线程     
+    .subscribe(s -> {                                                  
+                                                                       
+    }, throwable -> {                                                  
+                                                                       
+    });                                                                
+                                                                       
+//方式2，通过RxLife                                                                       
+RxHttp.get("/service/...")                                             
+    .asString()                                                        
+    .as(RxLife.asOnMain(this))  //kotlin 使用lifeOnMain(this)替代       
+    .subscribe(s -> {                                                  
+                                                                       
+    }, throwable -> {                                                  
+                                                                       
+    });                                                                
+```
+第一种方式不依赖于任何环境，任何地方都可直接调用；
+
+第二种方式依赖于FragmentActivity/Fragment/ViewMode/View等环境，既切换主线程，又可绑定当前环境生命周期，做到页面销毁，自动关闭请求
+
+
