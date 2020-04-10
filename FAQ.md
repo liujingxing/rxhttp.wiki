@@ -1,4 +1,4 @@
-# 1、首次集成RxHttp，却没有RxHttp这个类？
+## 1、首次集成RxHttp，却没有RxHttp这个类？
 
  **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
 
@@ -23,7 +23,7 @@ dependencies {
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
-# 2、RxHttp类存在，Android Studio却提示找不到？
+## 2、RxHttp类存在，Android Studio却提示找不到？
 项目已经生成RxHttp类，之前也一直好好的，但As却突然提示找不到RxHttp类？如下所示：
 ![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found.png)
 
@@ -41,17 +41,17 @@ dependencies {
 
 至于as为啥不提示具体错误，这个原因我也说不来(有知道的同学可以跟我分享一下)。有人也许会问，出现这种情况，as为啥不会把锅甩给其它第三方库，偏偏甩给RxHttp，RxHttp是不是有什么缺陷，才导致这样？为此，我想说，还真不是这样，使用过`Glide`注解处理器的同学，估计有所体会，百度上搜索`GlideApp 找不到`，一搜一大把，连google自家的DataBinding都经常出现`xxx.xxx.databinding 不存在`等问题。为啥？因为它们3者有一个共同点，都使用了注解处理器，我知道的，大概就是这么个情况。
 
-# 3、使用了相关注解，没生成相关方法？
+## 3、使用了相关注解，没生成相关方法？
 
 ***rxhttp-compiler只会在本Module检索注解，检索不到，就不会生成相关方法，故请不要在A Module依赖rxhttp-compiler，却在B Module使用注解***
 
-# 4、集成了RxHttp，却找不到`asResponse(Class<T>)`方法？
+## 4、集成了RxHttp，却找不到`asResponse(Class<T>)`方法？
 
-答：该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
+该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
 
-# 5、支持Https吗？
+## 5、支持Https吗？
 
-答：支持，RxHttp内置默认的OkHttpClient对象，如下：
+支持，RxHttp内置默认的OkHttpClient对象，如下：
 
 ```java
 new OkHttpClient.Builder()
@@ -64,10 +64,10 @@ new OkHttpClient.Builder()
 ```
 以上代码在`HttpSender`类中可以找到
 
-# 6、支持缓存处理吗？
+## 6、支持缓存处理吗？
 
-答：支持，详情查看[缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5)
+支持，详情查看[缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5)
 
-# 7、token过期，如何处理？
+## 7、token过期，如何处理？
 
-答：token过期涉及到具体的业务逻辑，故RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看TokenInterceptor类。
+token过期涉及到具体的业务逻辑，RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看TokenInterceptor类。
