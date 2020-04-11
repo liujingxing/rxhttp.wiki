@@ -199,7 +199,7 @@ public class ResponseParser<T> extends AbstractParser<T> {
     }
 }
 ```
-以上代码，我们判断了`code != 200`就抛出异常，然而有些时候，服务器会返回`{"code":200,"msg":"关注成功"}`类似没有data字段的数据，此时属于正常情况，应该走成功回调，但此时泛型`t`对象为空，我们返回空对象，RxJava会报空指针异常，因为RxJava不允许传递空对象，此时，我们可以增加一个判断，如下：
+以上代码，我们判断了`code != 200`就抛出异常，然而有些时候，服务器会返回`{"code":200,"msg":"关注成功"}`类似没有data字段的数据，属于正常情况，应该走成功回调，但此时泛型`t`对象为空，如果返回空对象，RxJava会报空指针异常，因为RxJava不允许传递空对象，因此，我们可以作出如下修改：
 ```java
     @Override
     public T onParse(okhttp3.Response response) throws IOException {
@@ -215,7 +215,7 @@ public class ResponseParser<T> extends AbstractParser<T> {
             //判断我们传入的泛型是String对象，就给t赋值""字符串，确保t不为null
             t = (T) ""; 
         }
-        if (data.getCode() != 200) {
+        if (data.getCode() != 200 || t == null) {
             throw new ParseException(String.valueOf(data.getCode()), data.getMsg(), response);
         }
         return t;
