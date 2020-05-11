@@ -1,3 +1,11 @@
+[1、首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#1、首次集成RxHttp，却没有RxHttp这个类？)
+[2、RxHttp类存在，Android Studio却提示找不到？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2、RxHttp类存在，Android Studio却提示找不到？)
+
+
+
+
+
+
 ## 1、首次集成RxHttp，却没有RxHttp这个类？
 
  **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
