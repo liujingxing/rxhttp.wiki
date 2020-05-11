@@ -1,4 +1,4 @@
-[首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#1、首次集成RxHttp，却没有RxHttp这个类？)
+[首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#1%E9%A6%96%E6%AC%A1%E9%9B%86%E6%88%90rxhttp%E5%8D%B4%E6%B2%A1%E6%9C%89rxhttp%E8%BF%99%E4%B8%AA%E7%B1%BB)
 
 [RxHttp类存在，Android Studio却提示找不到？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2rxhttp%E7%B1%BB%E5%AD%98%E5%9C%A8android-studio%E5%8D%B4%E6%8F%90%E7%A4%BA%E6%89%BE%E4%B8%8D%E5%88%B0)
 
