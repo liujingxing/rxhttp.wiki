@@ -251,6 +251,9 @@ RxHttp.get("/service/...")
     });
 ```
 
+## 找不到`as(RxLife.as(this))`方法？
+
+该方法RxJava2才有，RxJava3请使用`to`操作符替代，如：`to(RxLife.to(this))`或`as(RxLife.toMain(this))`
 
 
 
