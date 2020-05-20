@@ -46,6 +46,7 @@ dependencies {
 
 ## 2、RxHttp类存在，Android Studio却提示找不到？
 项目已经生成RxHttp类，之前也一直好好的，但As却突然提示找不到RxHttp类？如下所示：
+
 ![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found.png)
 
 出现这种情况，从目前统计的来看，全部是因为项目依赖了`ButterKnife`，但是某个地方使用不规范，比如：
