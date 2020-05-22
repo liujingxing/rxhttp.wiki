@@ -21,7 +21,7 @@
 
 ## 1、首次集成RxHttp，却没有RxHttp这个类？
 
- **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解**
+ **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以下任一注解**
 
 RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`会在编译期间在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解，如果一个注解都没检索到，就不会工作，也就不会生成RxHttp类。
 
