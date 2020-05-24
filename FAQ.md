@@ -174,54 +174,58 @@ RxHttp.get("/service/...")
 
 ## 10、服务器返回数据不规范，导致数据解析异常
 
-大部分人服务器正常情况下返回如下格式
+服务器正常情况下返回如下格式
 ```java
 {"code":200,"msg":"success","data":{}}
 ```
-对于这种返回格式，异常情况下应该返回：
-```java
-{"code":100,"msg":"fail","data":null}
-//或者没有data字段
-{"code":100,"msg":"fail"}
-```
-以上是最理想的状态，正常/异常情况都能通过Gson自动解析成我们想要的对象
-
-然而大部分人异常情况下返回却是这样的
+然而在异常情况下，返回的`data`字段却是五花八门，如：
 ```java
 //data是空字符串
-{"code":100,"msg":"fail","date":""}
+{"code":100,"msg":"fail","data":""}
 //或者 data是详细的错误描述
-{"code":100,"msg":"fail","date":"请求失败"}
+{"code":100,"msg":"fail","data":"请求失败"}
 //甚至 data是一个数组对象
-{"code":100,"msg":"fail","date":[]}
+{"code":100,"msg":"fail","data":[]}
 ```
-此时，如果我们直接用Gson转换对象，肯定会报`JsonSyntaxException`异常，对于这种情况，我们只能分两步解析，如下：
+此时，如果我们传入对象去解析`data`字段，必将解析失败，从而拿不到`code`、`msg`字段。
+
+对于以上情况，我们分两种场景：
+
+***1、客户端不需要`data`字段***
+
+现实开发中，客户端常会遇到不需要`data`字段的接口，例如关注接口，不管成功/失败，我们只需要拿到`code`字段，给出对应的提示即可，所以此时，我们不用管服务端返回的`data`字段是什么样的，因为我们用不上，故我们只需要传入`String`类型去解析`data`字段即可，如下：
 ```java
-@Parser(name = "Response")
-public class ResponseParser<T> extends AbstractParser<T> {
-
-    //注意，以下两个构造方法是必须的
-    protected ResponseParser() { super(); }
-    public ResponseParser(Type type) { super(type); }
-
+RxHttp.get("/service/...")                                             
+    .asResponse(String.class)  //传入String类型，不管服务端返回的data字段是什么类型，都不会解析失败                                            
+    .subscribe(s -> {                                                  
+                                                                       
+    }, throwable -> {                                                  
+                                                                       
+    });
+```
+然而，还有一种情况，服务端可能不返回`data`字段，此时我们传入的String类型的`data`字段就会为`null`，而自定义解析器不允许返回`null`(RxJava不运行传递null值)，故我们需要在解析器里做下额外的判断，如下：
+```java
     @Override
     public T onParse(okhttp3.Response response) throws IOException {
-        //第一步，解析code、msg字段，把data当成String对象
-        final Type type = ParameterizedTypeImpl.get(Response.class, String.class);
-        Response<String> data = convert(response, type);
-        T t = null;
-        if (data.getCode() == 200) {  //假设200代表正常情况
-            //第二步，取出data字段，转换成我们想要的对象
-            t = GsonUtil.getObject(data.getData(), mType);
+        final Type type = ParameterizedTypeImpl.get(Response.class, mType);
+        Response<T> data = convert(response, type);
+        T t = data.getData();
+        if (t == null && mType == String.class) {
+            //判断我们传入的泛型是String对象，就给t赋值""字符串，确保t不为null
+            t = (T) ""; 
         }
-        if (data.getCode() != 200) {
+        if (data.getCode() != 200 || t == null) {
             throw new ParseException(String.valueOf(data.getCode()), data.getMsg(), response);
         }
         return t;
     }
-}
 ```
-以上代码，我们判断了`code != 200`就抛出异常，然而有些时候，服务器会返回`{"code":200,"msg":"关注成功"}`类似没有data字段的数据，属于正常情况，应该走成功回调，但此时泛型`t`对象为空，如果返回空对象，RxJava会报空指针异常，因为RxJava不允许传递空对象，因此，我们可以作出如下修改：
+以上代码，会在`data`字段为`null`时，判断我们传入的泛型是不是String类型，是的话，赋值空字符串，确保data不为空，这样就能确保数据正常解析。
+
+***2、客户端需要`data`字段***
+
+正常情况，data是一个对象，而异常情况下，服务端返回data为`""`或者`[]`，这样如果我们直接用Gson一次性解析，肯定会报`JsonSyntaxException`异常，此时，我们只能分两步解析，如下：
+
 ```java
     @Override
     public T onParse(okhttp3.Response response) throws IOException {
@@ -243,16 +247,7 @@ public class ResponseParser<T> extends AbstractParser<T> {
         return t;
     }
 ```
-此时发请求，我们传入String.class对象即可，如下：
-```java
-RxHttp.get("/service/...")                                             
-    .asResponse(String.class)  //传入泛型为String.class对象                                                      
-    .subscribe(s -> {                                                  
-                                                                       
-    }, throwable -> {                                                  
-                                                                       
-    });
-```
+以上代码，结合了第一种`客户端不需要data字段`的情况，第一步就是先解析code、msg字段，如果code正确，再去解析data字段，这样就确保解析不会抛出异常。
 
 ## 找不到`as(RxLife.as(this))`方法？
 
