@@ -26,6 +26,8 @@
 
 ## [缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/缓存策略)
 
+## [注解使用](https://github.com/liujingxing/okhttp-RxHttp/wiki/注解使用)
+
 ## [关于Https](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%85%B3%E4%BA%8EHttps)
 
 ## [高级功能](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能)
