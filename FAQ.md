@@ -6,7 +6,7 @@
 
 [集成了RxHttp，却找不到asResponse(Class<T>)方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#4%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
 
-[生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp#%E5%87%86%E5%A4%87%E5%B7%A5%E4%BD%9C)
+[生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp#%E9%9D%9E%E5%BF%85%E9%A1%BB)
 
 [token过期，如何处理？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#7token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
 
