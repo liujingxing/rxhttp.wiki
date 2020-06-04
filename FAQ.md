@@ -203,7 +203,7 @@ RxHttp.get("/service/...")
                                                                        
     });
 ```
-然而，还有一种情况，服务端可能不返回`data`字段，此时我们传入的String类型的`data`字段就会为`null`，而自定义解析器不允许返回`null`(RxJava不运行传递null值)，故我们需要在解析器里做下额外的判断，如下：
+然而，还有一种情况，服务端可能不返回`data`字段，此时我们传入的String类型的`data`字段就会为`null`，而自定义解析器不允许返回`null`(RxJava不允许传递null值)，故我们需要在解析器里做下额外的判断，如下：
 ```java
     @Override
     public T onParse(okhttp3.Response response) throws IOException {
