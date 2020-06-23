@@ -44,10 +44,13 @@ dependencies {
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
-## 2、RxHttp类存在，Android Studio却提示找不到？
-项目已经生成RxHttp类，之前也一直好好的，但As却突然提示找不到RxHttp类？如下所示：
+## 2、Android Studio提示RxHttp类找不到？
+
+项目使用RxHttp有一段时间了，之前一直好好的，突然某个时刻，As突然提示找不到RxHttp类？如下所示：
 
 ![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found.png)
+
+首先要明确一点，RxHttp相关类是在编译期间通过注解生成的，如果你执行了clean操作，会将这些类清除，此时，你可以通过rebuild再次生成这些类，如果还不行，就继续往下看。
 
 出现这种情况，从目前统计的来看，全部是因为项目依赖了`ButterKnife`，但是某个地方使用不规范，比如：
 
