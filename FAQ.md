@@ -28,7 +28,7 @@ RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`
 检查步骤如下：
 
 1. 检查有没有依赖注解处理器
-如：annotationProcessor 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+如：annotationProcessor 'com.ljx.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 
 2. 检查依赖`rxhttp-compiler`的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
@@ -38,7 +38,7 @@ RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`
 ```java
 apply plugin: 'kotlin-kapt'
 dependencies {
-   kapt 'com.rxjava.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+   kapt 'com.ljx.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
 
