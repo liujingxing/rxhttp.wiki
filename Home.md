@@ -57,13 +57,12 @@ RxHttp.init(OkHttpClient okHttpClient, boolean debug)
 
 ```java
 private static OkHttpClient getDefaultOkHttpClient() {                              
-    X509TrustManager trustAllCert = new X509TrustManagerImpl();                     
-    SSLSocketFactory sslSocketFactory = new SSLSocketFactoryImpl(trustAllCert);     
+    SSLParams sslParams = HttpsUtils.getSslSocketFactory();  
     return new OkHttpClient.Builder()                                               
         .connectTimeout(10, TimeUnit.SECONDS)                                       
         .readTimeout(10, TimeUnit.SECONDS)                                          
         .writeTimeout(10, TimeUnit.SECONDS)                                         
-        .sslSocketFactory(sslSocketFactory, trustAllCert) //添加信任证书                  
+        .sslSocketFactory(sslParams.sSLSocketFactory, sslParams.trustManager) //添加信任证书                  
         .hostnameVerifier((hostname, session) -> true) //忽略host验证                   
         .build();                                                                   
 }                                                                                   
