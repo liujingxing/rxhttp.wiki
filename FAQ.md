@@ -6,6 +6,8 @@
 
 [集成了RxHttp，却找不到asResponse(Class<T>)方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#4%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
 
+[关于超时问题](https://github.com/liujingxing/okhttp-RxHttp#11、关于超时问题)
+
 [生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp#%E9%9D%9E%E5%BF%85%E9%A1%BB)
 
 [token过期，如何处理？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#7token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
@@ -257,6 +259,13 @@ RxHttp.get("/service/...")
 该方法RxJava2才有，RxJava3请使用`to`操作符替代，如：`to(RxLife.to(this))`或`to(RxLife.toMain(this))`
 
 
+## 11、关于超时问题
+
+RxHttp只提供配置超时API，内部并不会直接抛出超时异常，超时异常是`OkHttp`抛出，`RxHttp`只是会将超时异常原样传递而已，所以，遇到超时问题，请不要怀疑是RxHttp的问题，你可以根据以下规则去查找具体的超时原因：
+
+- 1、先检查网络问题，流量/wifi都试试，还是超时，可以换个手机再试试
+- 2、使用postman等工具试试正常响应时间需要多久，如果正常响应时间都比较慢，在代码中可以适当加大超时时间，RxHttp内部默认的读、写、连接超时均为10s，[如何配置超时时间，点击这样](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E8%B6%85%E6%97%B6%E8%AE%BE%E7%BD%AE)
+- 3、如果是下载遇到偶现超时问题，请不要在下载链接后带时间戳等动态参数(即每次发请求，key对应的参数值都不一样)，因为大多数服务器都有自带缓存，如果你每次传递的参数都不一样，服务器就不会走缓存，下载可能就会很慢，从而导致超时
 
 
 
