@@ -6,7 +6,7 @@
 
 [集成了RxHttp，却找不到asResponse(Class<T>)方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#4%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
 
-[关于超时问题](https://github.com/liujingxing/okhttp-RxHttp#11、关于超时问题)
+[关于超时问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#11关于超时问题)
 
 [生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp#%E9%9D%9E%E5%BF%85%E9%A1%BB)
 
