@@ -94,7 +94,7 @@ new OkHttpClient.Builder()
 
 ## 7、token过期，如何处理？
 
-token过期涉及到具体的业务逻辑，RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看TokenInterceptor类。
+token过期涉及到具体的业务逻辑，RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看[TokenInterceptor](https://github.com/liujingxing/okhttp-RxHttp/blob/master/app/src/main/java/com/example/httpsender/interceptor/TokenInterceptor.java)类。
 
 ## 8、如何切换主线程
 
