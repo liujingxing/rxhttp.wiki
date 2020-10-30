@@ -1,6 +1,6 @@
 [首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#1%E9%A6%96%E6%AC%A1%E9%9B%86%E6%88%90rxhttp%E5%8D%B4%E6%B2%A1%E6%9C%89rxhttp%E8%BF%99%E4%B8%AA%E7%B1%BB)
 
-[Android Studio提示RxHttp类找不到？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2android-studio%E6%8F%90%E7%A4%BArxhttp%E7%B1%BB%E6%89%BE%E4%B8%8D%E5%88%B0)
+[用了一段时间，Android Studio提示找不到RxHttp类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2android-studio%E6%8F%90%E7%A4%BArxhttp%E7%B1%BB%E6%89%BE%E4%B8%8D%E5%88%B0)
 
 [使用了相关注解，没生成相关方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#3%E4%BD%BF%E7%94%A8%E4%BA%86%E7%9B%B8%E5%85%B3%E6%B3%A8%E8%A7%A3%E6%B2%A1%E7%94%9F%E6%88%90%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95)
 
@@ -23,9 +23,13 @@
 
 ## 1、首次集成RxHttp，却没有RxHttp这个类？
 
- **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以下任一注解**
+***@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter***
 
-RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`会在编译期间在本Module检索`@Override、@DefaultDomain、@Doman、@Param、@Parser、@Converter`中任一注解，如果一个注解都没检索到，就不会工作，也就不会生成RxHttp类。
+`rxhttp-compiler`会在编译期间检索以上6个注解，如果一个注解都未检索到，就不会工作，也就不会生成RxHttp类；
+
+对于大部分人来说，项目中都会用到`@Override`注解，所以我们无需手动添加任何注解就可以，但如果你是新建子Module，并在该module依赖了`rxhttp-compiler`,则需要手动使用以上任一注解
+
+ **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解，即使A依赖B或者B依赖A**
 
 检查步骤如下：
 
@@ -34,15 +38,20 @@ RxHttp类是通过注解处理器`rxhttp-compiler` 生成的，`rxhttp-compiler`
 
 2. 检查依赖`rxhttp-compiler`的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
-3. rebuild一下项目(这是必须的)，到这，纯Java项目检查完毕
-
-4. 项目集成了kotlin，请使用`kapt`关键字依赖注解处理器，并且要导入`kotlin-kapt`插件，如下：
+3. 如果项目集成了kotlin，请使用`kapt`关键字依赖注解处理器，并且要导入`kotlin-kapt`插件，如下：
 ```java
 apply plugin: 'kotlin-kapt'
 dependencies {
    kapt 'com.ljx.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
+4、最后rebuild一下项目，这是必须的
+
+经过以上步骤，就会在`build`文件夹下生成RxHttp类，然而，少部分人的项目会将`build`文件夹设置为忽略，如下：
+
+<img src="https://github.com/liujingxing/RxHttp/blob/master/screen/ignore_build.png" width = "684" height = "430" />
+
+此时项目中`build`文件夹下的类是无法被引用到的，需要你在上面配置中将`build`文件夹移除，此时项目中就可以引用到`RxHttp`类。
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
@@ -52,21 +61,9 @@ dependencies {
 
 ![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found.png)
 
-首先要明确一点，RxHttp相关类是在编译期间通过注解生成的，如果你执行了clean操作，会将这些类清除，此时，你可以通过rebuild再次生成这些类，如果还不行，就继续往下看。
+首先要明确一点，这并不是RxHttp的问题，而是你项目中的其它代码出现了问题，导致编译不通过，从而未生成RxHttp类
 
-出现这种情况，从目前统计的来看，全部是因为项目依赖了`ButterKnife`，但是某个地方使用不规范，比如：
-
-- 在A页面的@BindView注解使用了一个B页面的一个id
-
-- `@OnLongClick`注解标注的方法没有返回Boolean值
-
-等等，这些错误as并不会直接提示错误，就把锅甩给了RxHttp。
-
-**如何解决?**
-
-***对于这个问题，没啥好的解决办法，只能查看代码提交记录，看看最近都改了啥，重点查看xml文件，找出罪魁祸首。***
-
-至于as为啥不提示具体错误，这个原因我也说不来(有知道的同学可以跟我分享一下)。有人也许会问，出现这种情况，as为啥不会把锅甩给其它第三方库，偏偏甩给RxHttp，RxHttp是不是有什么缺陷，才导致这样？为此，我想说，还真不是这样，使用过`Glide`注解处理器的同学，估计有所体会，百度上搜索`GlideApp 找不到`，一搜一大把，连google自家的DataBinding都经常出现`xxx.xxx.databinding 不存在`等问题。为啥？因为它们3者有一个共同点，都使用了注解处理器，我知道的，大概就是这么个情况。
+如何解决？很好办，只需要看左边的错误列表，找出非RxHttp问题，把它解决即可。
 
 ## 3、使用了相关注解，没生成相关方法？
 
