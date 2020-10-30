@@ -45,7 +45,7 @@ dependencies {
    kapt 'com.ljx.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
-4、最后rebuild一下项目，这是必须的
+4. 最后rebuild一下项目，这是必须的
 
 经过以上步骤，就会在`build`文件夹下生成RxHttp类，然而，少部分人的项目会将`build`文件夹设置为忽略，如下：
 
