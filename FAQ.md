@@ -169,7 +169,7 @@ RxHttp.get("/service/...")
     .observeOn(AndroidSchedulers.mainThread())   //控制下游在主线程执行                 
     .subscribe(new LoadingObserver<String>());                                                                                                                                            
 ```
-***注: 第二种方式，onComplete回调，仅在请求成功时才会回调
+***注: 第二种方式，onComplete回调，仅在请求成功时才会回调***
 
 ## 10、服务器返回数据不规范，导致数据解析异常
 
