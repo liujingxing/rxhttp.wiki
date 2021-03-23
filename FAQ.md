@@ -142,7 +142,7 @@ RxHttp.get("/service/...")
         //请求失败                                                                
     });                                                                       
   
-//方式2 自定义Observer对象，订阅时，直接传入自定义的对象 
+//方式2 自定义Observer对象，订阅时传入
 public class LoadingObserver<T> implements Observer<T>() {                                       
      @Override                                                             
      public void onSubscribe(Disposable d) {                               
