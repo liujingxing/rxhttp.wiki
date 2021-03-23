@@ -150,7 +150,7 @@ public LoadingObserver<T> implements Observer<T>() {
      }                                                                     
                                                                               
      @Override                                                             
-     public void onNext(T s) {                                        
+     public void onNext(T t) {                                        
          //请求成功                                                            
      }                                                                     
                                                                               
