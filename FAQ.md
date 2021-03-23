@@ -142,33 +142,34 @@ RxHttp.get("/service/...")
         //请求失败                                                                
     });                                                                       
   
-//方式2 订阅时，直接传入Observer对象                                                                            
+//方式2 自定义Observer对象，订阅时，直接传入自定义的对象 
+public LoadingObserver<T> implements Observer<T>() {                                       
+     @Override                                                             
+     public void onSubscribe(Disposable d) {                               
+         //请求开始，显示弹窗                                                           
+     }                                                                     
+                                                                              
+     @Override                                                             
+     public void onNext(T s) {                                        
+         //请求成功                                                            
+     }                                                                     
+                                                                              
+     @Override                                                             
+     public void onError(Throwable e) {                                    
+         //请求失败，销毁弹窗                                                            
+     }                                                                     
+                                                                              
+     @Override                                                             
+     public void onComplete() {                                            
+         //请求完成，仅在成功时才会回调 ，销毁弹窗                                                 
+     }                                                                     
+}                                                                           
 RxHttp.get("/service/...")                                                    
     .asString()                                                               
     .observeOn(AndroidSchedulers.mainThread())   //控制下游在主线程执行                 
-    .subscribe(new Observer<String>() {                                       
-        @Override                                                             
-        public void onSubscribe(Disposable d) {                               
-            //请求开始                                                            
-        }                                                                     
-                                                                              
-        @Override                                                             
-        public void onNext(String s) {                                        
-            //请求成功                                                            
-        }                                                                     
-                                                                              
-        @Override                                                             
-        public void onError(Throwable e) {                                    
-            //请求失败                                                            
-        }                                                                     
-                                                                              
-        @Override                                                             
-        public void onComplete() {                                            
-            //请求完成，仅在成功时才会回调                                                  
-        }                                                                     
-    });                                                                                                                                            
+    .subscribe(new LoadingObserver<String>());                                                                                                                                            
 ```
-***注: 第二种方式，请求完成回调，仅在请求成功时才会回调，对于这种方式，一般的做法的是，自定义一个LoadingObserver类，继承于Observer类，然后订阅回调时，传入LoadingObserver对象，这样就可以做到统一显示/销毁loading弹窗***
+***注: 第二种方式，onComplete回调，仅在请求成功时才会回调
 
 ## 10、服务器返回数据不规范，导致数据解析异常
 
