@@ -143,7 +143,7 @@ RxHttp.get("/service/...")
     });                                                                       
   
 //方式2 自定义Observer对象，订阅时，直接传入自定义的对象 
-public LoadingObserver<T> implements Observer<T>() {                                       
+public class LoadingObserver<T> implements Observer<T>() {                                       
      @Override                                                             
      public void onSubscribe(Disposable d) {                               
          //请求开始，显示弹窗                                                           
