@@ -1,6 +1,6 @@
 [首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#1%E9%A6%96%E6%AC%A1%E9%9B%86%E6%88%90rxhttp%E5%8D%B4%E6%B2%A1%E6%9C%89rxhttp%E8%BF%99%E4%B8%AA%E7%B1%BB)
 
-[用了一段时间，Android Studio提示找不到RxHttp类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2android-studio%E6%8F%90%E7%A4%BArxhttp%E7%B1%BB%E6%89%BE%E4%B8%8D%E5%88%B0)
+[Android Studio提示找不到RxHttp类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2android-studio%E6%8F%90%E7%A4%BArxhttp%E7%B1%BB%E6%89%BE%E4%B8%8D%E5%88%B0)
 
 [使用了相关注解，没生成相关方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#3%E4%BD%BF%E7%94%A8%E4%BA%86%E7%9B%B8%E5%85%B3%E6%B3%A8%E8%A7%A3%E6%B2%A1%E7%94%9F%E6%88%90%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95)
 
@@ -57,13 +57,9 @@ dependencies {
 
 ## 2、Android Studio提示RxHttp类找不到？
 
-项目使用RxHttp有一段时间了，之前一直好好的，突然某个时刻，As突然提示找不到RxHttp类？如下所示：
+首先，明确一点，该问题并不是RxHttp的问题，而是项目中其它代码存在问题，导致编译不通过，从而无法生成RxHttp类，只需要在Android studio中的错误列表中，找出罪魁祸首，把它解决即可，如下图所示：
 
-![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found.png)
-
-首先要明确一点，这并不是RxHttp的问题，而是你项目中的其它代码出现了问题，导致编译不通过，从而未生成RxHttp类
-
-如何解决？很好办，只需要看左边的错误列表，找出非RxHttp问题，把它解决即可。
+![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found_case.png)
 
 ## 3、使用了相关注解，没生成相关方法？
 
