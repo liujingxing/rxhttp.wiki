@@ -2,7 +2,7 @@
 
 ```java
 IConverter converter = FastJsonConverter.create();
-RxHttp.setConverter(converter)
+RxHttpPlugins.setConverter(converter)
 ```
 ## 2、为请求设置单独的Converter
 
