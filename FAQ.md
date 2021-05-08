@@ -1,24 +1,24 @@
-[首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#1%E9%A6%96%E6%AC%A1%E9%9B%86%E6%88%90rxhttp%E5%8D%B4%E6%B2%A1%E6%9C%89rxhttp%E8%BF%99%E4%B8%AA%E7%B1%BB)
+[首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E9%A6%96%E6%AC%A1%E9%9B%86%E6%88%90rxhttp%E5%8D%B4%E6%B2%A1%E6%9C%89rxhttp%E8%BF%99%E4%B8%AA%E7%B1%BB)
 
 [Android Studio提示找不到RxHttp类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2android-studio%E6%8F%90%E7%A4%BArxhttp%E7%B1%BB%E6%89%BE%E4%B8%8D%E5%88%B0)
 
-[使用了相关注解，没生成相关方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#3%E4%BD%BF%E7%94%A8%E4%BA%86%E7%9B%B8%E5%85%B3%E6%B3%A8%E8%A7%A3%E6%B2%A1%E7%94%9F%E6%88%90%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95)
+[使用了相关注解，没生成相关方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E4%BD%BF%E7%94%A8%E4%BA%86%E7%9B%B8%E5%85%B3%E6%B3%A8%E8%A7%A3%E6%B2%A1%E7%94%9F%E6%88%90%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95)
 
-[集成了RxHttp，却找不到asResponse(Class<T>)方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#4%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
+[集成了RxHttp，却找不到asResponse(Class<T>)方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
 
 [关于超时问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#11关于超时问题)
 
-[生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#7%E7%94%9F%E6%88%90%E4%BA%86rxhttp%E7%B1%BB%E5%8D%B4%E6%B2%A1%E6%9C%89asxxx%E6%96%B9%E6%B3%95)
+[生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E7%94%9F%E6%88%90%E4%BA%86rxhttp%E7%B1%BB%E5%8D%B4%E6%B2%A1%E6%9C%89asxxx%E6%96%B9%E6%B3%95)
 
-[token过期，如何处理？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#7token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
+[token过期，如何处理？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
 
-[如何切换主线程](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#8%E5%A6%82%E4%BD%95%E5%88%87%E6%8D%A2%E4%B8%BB%E7%BA%BF%E7%A8%8B)
+[如何切换主线程](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E5%A6%82%E4%BD%95%E5%88%87%E6%8D%A2%E4%B8%BB%E7%BA%BF%E7%A8%8B)
 
 [找不到`as(RxLife.as(this))`方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E6%89%BE%E4%B8%8D%E5%88%B0asrxlifeasthis%E6%96%B9%E6%B3%95)
 
-[显示/销毁loading弹窗](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#9%E6%98%BE%E7%A4%BA%E9%94%80%E6%AF%81loading%E5%BC%B9%E7%AA%97)
+[显示/销毁loading弹窗](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E6%98%BE%E7%A4%BA%E9%94%80%E6%AF%81loading%E5%BC%B9%E7%AA%97)
 
-[服务器返回数据不规范，导致数据解析异常](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#10%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%94%E5%9B%9E%E6%95%B0%E6%8D%AE%E4%B8%8D%E8%A7%84%E8%8C%83%E5%AF%BC%E8%87%B4%E6%95%B0%E6%8D%AE%E8%A7%A3%E6%9E%90%E5%BC%82%E5%B8%B8)
+[服务器返回数据不规范，导致数据解析异常](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%94%E5%9B%9E%E6%95%B0%E6%8D%AE%E4%B8%8D%E8%A7%84%E8%8C%83%E5%AF%BC%E8%87%B4%E6%95%B0%E6%8D%AE%E8%A7%A3%E6%9E%90%E5%BC%82%E5%B8%B8)
 
 
 ## 首次集成RxHttp，却没有RxHttp这个类？
