@@ -8,7 +8,7 @@
 
 [关于超时问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#11关于超时问题)
 
-[生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp#%E9%9D%9E%E5%BF%85%E9%A1%BB)
+[生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#7%E7%94%9F%E6%88%90%E4%BA%86rxhttp%E7%B1%BB%E5%8D%B4%E6%B2%A1%E6%9C%89asxxx%E6%96%B9%E6%B3%95)
 
 [token过期，如何处理？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#7token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
 
@@ -21,7 +21,7 @@
 [服务器返回数据不规范，导致数据解析异常](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#10%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%94%E5%9B%9E%E6%95%B0%E6%8D%AE%E4%B8%8D%E8%A7%84%E8%8C%83%E5%AF%BC%E8%87%B4%E6%95%B0%E6%8D%AE%E8%A7%A3%E6%9E%90%E5%BC%82%E5%B8%B8)
 
 
-## 1、首次集成RxHttp，却没有RxHttp这个类？
+## 首次集成RxHttp，却没有RxHttp这个类？
 
 ***@Override、[@DefaultDomain](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#defaultdomain)、[@Doman](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#domain)、[@Param](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89param)、[@Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89parser)、[@OkClient](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#okclient)、[@Converter](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#converter)***
 
@@ -61,15 +61,15 @@ dependencies {
 
 ![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found_case.png)
 
-## 3、使用了相关注解，没生成相关方法？
+## 使用了相关注解，没生成相关方法？
 
 ***rxhttp-compiler只会在本Module检索注解，检索不到，就不会生成相关方法，故请不要在A Module依赖rxhttp-compiler，却在B Module使用注解***
 
-## 4、集成了RxHttp，却找不到`asResponse(Class<T>)`方法？
+## 集成了RxHttp，却找不到`asResponse(Class<T>)`方法？
 
 该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
 
-## 5、支持Https吗？
+## 支持Https吗？
 
 支持，RxHttp内置默认的OkHttpClient对象，如下：
 
@@ -84,14 +84,14 @@ new OkHttpClient.Builder()
 ```
 以上代码在`HttpSender`类中可以找到
 
-## 6、支持缓存处理吗？
+## 支持缓存处理吗？
 
 支持，详情查看[缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5)
 
-## 7、生成了RxHttp类，却没有asXxx方法?
+## 生成了RxHttp类，却没有asXxx方法?
 
 asXxx方法内部是通过RxJava实现的，所以需要你单独依赖RxJava，并告知RxHttp依赖的RxJava版本，如下：
-```
+```java
 android {
     defaultConfig {
         javaCompileOptions {
@@ -118,11 +118,11 @@ dependencies {
 ```
 配置好后，rebuild即可
 
-## 7、token过期，如何处理？
+## token过期，如何处理？
 
 token过期涉及到具体的业务逻辑，RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看[TokenInterceptor](https://github.com/liujingxing/okhttp-RxHttp/blob/master/app/src/main/java/com/example/httpsender/interceptor/TokenInterceptor.java)类。
 
-## 8、如何切换主线程
+## 如何切换主线程
 
 RxHttp默认在IO线程发请求，也默认在IO线程回调，可以通过以下两种方式将回调切换到主线程
 
@@ -151,7 +151,7 @@ RxHttp.get("/service/...")
 
 第二种方式依赖于FragmentActivity/Fragment/ViewMode/View等环境，既切换主线程，又可绑定当前环境生命周期，做到页面销毁，自动关闭请求
 
-## 9、显示/销毁loading弹窗
+## 显示/销毁loading弹窗
 
 有两种方式，如下：
 
@@ -201,7 +201,7 @@ RxHttp.get("/service/...")
 ```
 ***注: 第二种方式，onComplete回调，仅在请求成功时才会回调***
 
-## 10、服务器返回数据不规范，导致数据解析异常
+## 服务器返回数据不规范，导致数据解析异常
 
 服务器正常情况下返回如下格式
 ```java
