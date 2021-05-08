@@ -6,7 +6,7 @@
 
 [集成了RxHttp，却找不到asResponse(Class<T>)方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
 
-[关于超时问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#11关于超时问题)
+[关于超时问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E5%85%B3%E4%BA%8E%E8%B6%85%E6%97%B6%E9%97%AE%E9%A2%98)
 
 [生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E7%94%9F%E6%88%90%E4%BA%86rxhttp%E7%B1%BB%E5%8D%B4%E6%B2%A1%E6%9C%89asxxx%E6%96%B9%E6%B3%95)
 
@@ -68,25 +68,6 @@ dependencies {
 ## 集成了RxHttp，却找不到`asResponse(Class<T>)`方法？
 
 该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
-
-## 支持Https吗？
-
-支持，RxHttp内置默认的OkHttpClient对象，如下：
-
-```java
-new OkHttpClient.Builder()
-    .connectTimeout(10, TimeUnit.SECONDS)
-    .readTimeout(10, TimeUnit.SECONDS)
-    .writeTimeout(10, TimeUnit.SECONDS)
-    .sslSocketFactory(sslSocketFactory, trustAllCert) //添加信任证书
-    .hostnameVerifier((hostname, session) -> true) //忽略host验证
-    .build();
-```
-以上代码在`HttpSender`类中可以找到
-
-## 支持缓存处理吗？
-
-支持，详情查看[缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5)
 
 ## 生成了RxHttp类，却没有asXxx方法?
 
