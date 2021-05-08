@@ -88,6 +88,36 @@ new OkHttpClient.Builder()
 
 支持，详情查看[缓存策略](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E7%BC%93%E5%AD%98%E7%AD%96%E7%95%A5)
 
+## 7、生成了RxHttp类，却没有asXxx方法?
+
+asXxx方法内部是通过RxJava实现的，所以需要你单独依赖RxJava，并告知RxHttp依赖的RxJava版本，如下：
+```
+android {
+    defaultConfig {
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [
+                    //使用asXxx方法时必须，告知RxHttp你依赖的rxjava版本，可传入rxjava2、rxjava3
+                    rxhttp_rxjava: 'rxjava3', 
+                ]
+            }
+        }
+    }
+}
+dependencies {    
+    //rxjava2   (RxJava2/Rxjava3二选一，使用asXxx方法时必须)
+    implementation 'io.reactivex.rxjava2:rxjava:2.2.8'
+    implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
+    implementation 'com.ljx.rxlife2:rxlife-rxjava:2.0.0' //管理RxJava2生命周期，页面销毁，关闭请求
+
+    //rxjava3
+    implementation 'io.reactivex.rxjava3:rxjava:3.0.6'
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
+    implementation 'com.ljx.rxlife3:rxlife-rxjava:3.0.0' //管理RxJava3生命周期，页面销毁，关闭请求
+}
+```
+配置好后，rebuild即可
+
 ## 7、token过期，如何处理？
 
 token过期涉及到具体的业务逻辑，RxHttp不可能做出深度封装。但在Demo中，已经有相关案例，详细请查看[TokenInterceptor](https://github.com/liujingxing/okhttp-RxHttp/blob/master/app/src/main/java/com/example/httpsender/interceptor/TokenInterceptor.java)类。
