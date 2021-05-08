@@ -14,6 +14,8 @@
 
 [如何切换主线程](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E5%A6%82%E4%BD%95%E5%88%87%E6%8D%A2%E4%B8%BB%E7%BA%BF%E7%A8%8B)
 
+[如何发送同步请求](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%8C%87%E5%AE%9A%E8%AF%B7%E6%B1%82%E3%80%81%E5%9B%9E%E8%B0%83%E7%BA%BF%E7%A8%8B)
+
 [找不到`as(RxLife.as(this))`方法？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E6%89%BE%E4%B8%8D%E5%88%B0asrxlifeasthis%E6%96%B9%E6%B3%95)
 
 [显示/销毁loading弹窗](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E6%98%BE%E7%A4%BA%E9%94%80%E6%AF%81loading%E5%BC%B9%E7%AA%97)
