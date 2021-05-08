@@ -55,7 +55,7 @@ dependencies {
 
 经过以上步骤后还未生成RxHttp类，请联系我。
 
-## 2、Android Studio提示RxHttp类找不到？
+## Android Studio提示RxHttp类找不到？
 
 首先，明确一点，该问题并不是RxHttp的问题，而是项目中其它代码存在问题，导致编译不通过，从而无法生成RxHttp类，只需要在Android studio中的错误列表中，找出罪魁祸首，把它解决即可，如下图所示：
 
@@ -283,7 +283,7 @@ RxHttp.get("/service/...")
 该方法RxJava2才有，RxJava3请使用`to`操作符替代，如：`to(RxLife.to(this))`或`to(RxLife.toMain(this))`
 
 
-## 11、关于超时问题
+## 关于超时问题
 
 RxHttp内部并不会直接抛出超时异常，超时异常是由`OkHttp`抛出，`RxHttp`负责原样传递而已，所以，遇到超时问题，请不要怀疑是RxHttp的问题，你可根据以下规则去排查超时原因：
 
