@@ -44,16 +44,16 @@ RxHttp.postForm("/service/...")       //发送表单形式的post请求
 
 # 初始化
 初始化是非必须的，如下：
-
-```java
-//设置debug模式，默认为false，设置为true后，发请求，过滤"RxHttp"能看到请求日志
-RxHttp.setDebug(boolean debug)
-//非必须,只能初始化一次，第二次将抛出异常
-RxHttp.init(OkHttpClient okHttpClient)
-//或者，调试模式下会有日志输出
-RxHttp.init(OkHttpClient okHttpClient, boolean debug)
+```java                                                                       
+RxHttpPlugins.init(OkHttpClient)      //自定义OkHttpClient对象                               
+    .setDebug(boolean)                //是否开启调试模式，开启后，logcat过滤RxHttp，即可看到整个请求流程日志        
+    .setCache(File, long, CacheMode)  //配置缓存目录，最大size及缓存模式              
+    .setExcludeCacheKeys(String...)   //设置一些key，不参与cacheKey的组拼                          
+    .setResultDecoder(Function)       //设置数据解密/解码器，非必须                                  
+    .setConverter(IConverter)         //设置全局的转换器，非必须                                    
+    .setOnParamAssembly(Function);    //设置公共参数/请求头回调                                                                   
 ```
-如需要添加拦截器等其他业务需求，则可调用`init`方法进行初始化，不初始化或者传入`null`即代表使用默认OkHttpClient对象，建议在Application中初始化，默认的OkHttpClient对象在HttpSender类中可以找到，如下：
+如需要添加拦截器等其他业务需求，则可调用`init`方法进行初始化，不初始化或者传入`null`即代表使用默认OkHttpClient对象，建议在Application中初始化，默认的OkHttpClient对象在[RxHttpPlugins](https://github.com/liujingxing/rxhttp/blob/master/rxhttp/src/main/java/rxhttp/RxHttpPlugins.java)类中可以找到，如下：
 
 ```java
 private static OkHttpClient getDefaultOkHttpClient() {                              
