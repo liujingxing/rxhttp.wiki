@@ -1,4 +1,4 @@
-## [开始上手](https://github.com/liujingxing/okhttp-RxHttp/wiki)
+## [初始化](https://github.com/liujingxing/okhttp-RxHttp/wiki)
 
 ## [配置BaseUrl](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%85%8D%E7%BD%AEBaseUrl)
 
