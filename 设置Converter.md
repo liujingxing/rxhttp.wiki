@@ -1,8 +1,11 @@
 ## 1、设置全局Converter
+在初始化时，配置全局Converter，如下:
 
 ```java
 IConverter converter = FastJsonConverter.create();
-RxHttpPlugins.setConverter(converter)
+RxHttpPlugins.init(OKHttpClient)
+    .setConverter(converter)
+    ...  //其它初始化配置
 ```
 ## 2、为请求设置单独的Converter
 
