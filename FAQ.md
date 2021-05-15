@@ -51,7 +51,7 @@ dependencies {
 
 经过以上步骤，就会在`build`文件夹下生成RxHttp类，然而，少部分人的项目会将`build`文件夹设置为忽略，如下：
 
-<img src="https://github.com/liujingxing/RxHttp/blob/master/screen/ignore_build.png" width = "684" height = "430" />
+![ignore_build.png](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/3a5619d76730447584bb5489be3c596f~tplv-k3u1fbpfcp-watermark.image)
 
 此时项目中`build`文件夹下的类是无法被引用到的，需要你在上面配置中将`build`文件夹移除，此时项目中就可以引用到`RxHttp`类。
 
@@ -61,7 +61,7 @@ dependencies {
 
 首先，明确一点，该问题并不是RxHttp的问题，而是项目中其它代码存在问题，导致编译不通过，从而无法生成RxHttp类，只需要在Android studio中的错误列表中，找出罪魁祸首，把它解决即可，如下图所示：
 
-![](https://github.com/liujingxing/okhttp-RxHttp/blob/master/screen/rxhttp_not_found_case.png)
+![rxhttp_not_found_case.png](https://p9-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/f79ddcb68cee43dd88ad4da3372c282c~tplv-k3u1fbpfcp-watermark.image)
 
 ## 使用了相关注解，没生成相关方法？
 
