@@ -19,7 +19,7 @@ OkHttpClient client = new OkHttpClient.Builder()
     .hostnameVerifier((hostname, session) -> true) //忽略host验证                              
     .build();                                                          
 //RxHttp初始化，自定义OkHttpClient对象，非必须                                      
-RxHttp.init(client, BuildConfig.DEBUG);                                
+RxHttpPlugins.init(client);                                
 ```
 以上代码，会解析响应头里的cookie，并自动存储，且下次发送请求时，自动带上cookie。
 
@@ -51,7 +51,7 @@ CookieStore cookieStore = new CookieStore(file, false);
 
 **手动添加cookie**
 ```java
-ICookieJar iCookieJar = (ICookieJar) HttpSender.getOkHttpClient().cookieJar();                 
+ICookieJar iCookieJar = (ICookieJar) RxHttpPlugins.getOkHttpClient().cookieJar();                 
 HttpUrl httpUrl = HttpUrl.parse("https://www.wanandroid.com/");                            
 String cookieStr = "JSESSIONID=6B1B904EC42DFFFFDB3AEA299DA13AC2; Path=/; Secure; HttpOnly";
 Cookie cookie = Cookie.parse(httpUrl, cookieStr);   //通过parse方法构造Cookie对象，也可以通过构造器构造                                       
@@ -59,7 +59,7 @@ iCookieJar.saveCookie(httpUrl, cookie);
 ```
 **手动读取cookie**
 ```java
-ICookieJar iCookieJar = (ICookieJar) HttpSender.getOkHttpClient().cookieJar();
+ICookieJar iCookieJar = (ICookieJar) RxHttpPlugins.getOkHttpClient().cookieJar();
 HttpUrl httpUrl = HttpUrl.parse("https://www.wanandroid.com/");           
 List<Cookie> cookies = iCookieJar.loadCookie(httpUrl); //读取到url对于的cookie                                        
 ```
@@ -67,13 +67,13 @@ List<Cookie> cookies = iCookieJar.loadCookie(httpUrl); //读取到url对于的co
 **手动移除cookie**
 
 ```java
-ICookieJar iCookieJar = (ICookieJar) HttpSender.getOkHttpClient().cookieJar();
+ICookieJar iCookieJar = (ICookieJar) RxHttpPlugins.getOkHttpClient().cookieJar();
 HttpUrl httpUrl = HttpUrl.parse("https://www.wanandroid.com/");           
 iCookieJar.removeCookie(httpUrl);    //移除url对应的cookie                                     
 ```
 **手动移除所有cookie**
 ```java
-ICookieJar iCookieJar = (ICookieJar) HttpSender.getOkHttpClient().cookieJar();    
+ICookieJar iCookieJar = (ICookieJar) RxHttpPlugins.getOkHttpClient().cookieJar();    
 iCookieJar.removeAllCookie(httpUrl); 
 ```
 `注：`CookieStore`对象实现了`ICookieJar`接口，`ICookieJar`接口继承`okhttp3.CookieJar`接口，如果在构建OkHttpClient对象时，传入的不是ICookieJar接口对象，则上面代码强转将会失败`
