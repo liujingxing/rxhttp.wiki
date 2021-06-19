@@ -241,13 +241,13 @@ RxHttp.get("/service/...")
     @Override
     public T onParse(okhttp3.Response response) throws IOException {
         //第一步，解析code、msg字段，把data当成String对象
-        Response<String> data = Converter.convertTo(response, Response.class, types)
+        Response<String> data = Converter.convertTo(response, Response.class, String.class)
         T t = null;
         if (data.getCode() == 200) {  //假设200代表正常情况
             //第二步，取出data字段，转换成我们想要的对象
-            t = GsonUtil.getObject(data.getData(), mType);
+            t = GsonUtil.getObject(data.getData(), types[0]);
         }
-        if (t == null && mType == String.class) {
+        if (t == null && types[0] == String.class) {
             //判断我们传入的泛型是String对象，就给t赋值""字符串，确保t不为null
             t = (T) ""; 
         }
