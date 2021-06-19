@@ -20,7 +20,7 @@
 
 [显示/销毁loading弹窗](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E6%98%BE%E7%A4%BA%E9%94%80%E6%AF%81loading%E5%BC%B9%E7%AA%97)
 
-[服务器返回数据不规范，导致数据解析异常](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E6%9C%8D%E5%8A%A1%E5%99%A8%E8%BF%94%E5%9B%9E%E6%95%B0%E6%8D%AE%E4%B8%8D%E8%A7%84%E8%8C%83%E5%AF%BC%E8%87%B4%E6%95%B0%E6%8D%AE%E8%A7%A3%E6%9E%90%E5%BC%82%E5%B8%B8)
+[服务器返回数据不规范，导致数据解析异常](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#服务器返回数据不规范，导致数据解析异常)
 
 
 ## 首次集成RxHttp，却没有RxHttp这个类？
@@ -219,8 +219,7 @@ RxHttp.get("/service/...")
 ```java
     @Override
     public T onParse(okhttp3.Response response) throws IOException {
-        final Type type = ParameterizedTypeImpl.get(Response.class, mType);
-        Response<T> data = convert(response, type);
+        Response<String> data = Converter.convertTo(response, Response.class, types)
         T t = data.getData();
         if (t == null && mType == String.class) {
             //判断我们传入的泛型是String对象，就给t赋值""字符串，确保t不为null
@@ -242,8 +241,7 @@ RxHttp.get("/service/...")
     @Override
     public T onParse(okhttp3.Response response) throws IOException {
         //第一步，解析code、msg字段，把data当成String对象
-        final Type type = ParameterizedTypeImpl.get(Response.class, String.class);
-        Response<String> data = convert(response, type);
+        Response<String> data = Converter.convertTo(response, Response.class, types)
         T t = null;
         if (data.getCode() == 200) {  //假设200代表正常情况
             //第二步，取出data字段，转换成我们想要的对象
