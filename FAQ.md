@@ -36,7 +36,7 @@
 检查步骤如下：
 
 1. 检查有没有依赖注解处理器
-如：annotationProcessor 'com.ljx.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+如：annotationProcessor 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 
 2. 检查依赖`rxhttp-compiler`的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
@@ -44,7 +44,7 @@
 ```java
 apply plugin: 'kotlin-kapt'
 dependencies {
-   kapt 'com.ljx.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+   kapt 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
 4. 最后rebuild一下项目，这是必须的
