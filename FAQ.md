@@ -12,7 +12,7 @@
 
 [token过期，如何处理？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
 
-[如何切换主线程](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E5%A6%82%E4%BD%95%E5%88%87%E6%8D%A2%E4%B8%BB%E7%BA%BF%E7%A8%8B)
+[如何切换主线程](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E5%A6%82%E4%BD%95%E5%88%87%E6%8D%A2%E4%B8%BB%E7%BA%BF%E7%A8%8B)
 
 [如何发送同步请求](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%8C%87%E5%AE%9A%E8%AF%B7%E6%B1%82%E3%80%81%E5%9B%9E%E8%B0%83%E7%BA%BF%E7%A8%8B)
 
