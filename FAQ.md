@@ -10,7 +10,7 @@
 
 [生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#%E7%94%9F%E6%88%90%E4%BA%86rxhttp%E7%B1%BB%E5%8D%B4%E6%B2%A1%E6%9C%89asxxx%E6%96%B9%E6%B3%95)
 
-[token过期，如何处理？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
+[token过期，如何处理？](https://github.com/liujingxing/rxhttp/wiki/FAQ#token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
 
 [如何切换主线程](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E5%A6%82%E4%BD%95%E5%88%87%E6%8D%A2%E4%B8%BB%E7%BA%BF%E7%A8%8B)
 
