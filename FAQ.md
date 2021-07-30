@@ -1,6 +1,6 @@
 [首次集成RxHttp，却没有RxHttp这个类？](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E9%A6%96%E6%AC%A1%E9%9B%86%E6%88%90rxhttp%E5%8D%B4%E6%B2%A1%E6%9C%89rxhttp%E8%BF%99%E4%B8%AA%E7%B1%BB)
 
-[Android Studio提示找不到RxHttp类？](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ#2android-studio%E6%8F%90%E7%A4%BArxhttp%E7%B1%BB%E6%89%BE%E4%B8%8D%E5%88%B0)
+[Android Studio提示找不到RxHttp类？](https://github.com/liujingxing/rxhttp/wiki/FAQ#android-studio%E6%8F%90%E7%A4%BArxhttp%E7%B1%BB%E6%89%BE%E4%B8%8D%E5%88%B0)
 
 [使用了相关注解，没生成相关方法？](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E4%BD%BF%E7%94%A8%E4%BA%86%E7%9B%B8%E5%85%B3%E6%B3%A8%E8%A7%A3%E6%B2%A1%E7%94%9F%E6%88%90%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95)
 
