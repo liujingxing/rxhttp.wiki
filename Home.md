@@ -14,7 +14,7 @@ RxHttp.get("/service/...") //第一步，确定请求方式，可以选择postFo
 
 **任意请求，任意返回数据类型，皆遵循请求三部曲**
 
-![](https://p6-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/0863323afac54cb9965aa0175d5c30b1~tplv-k3u1fbpfcp-watermark.image)
+![](https://p3-juejin.byteimg.com/tos-cn-i-k3u1fbpfcp/626d78a914ca493cafb0f1b73717f421~tplv-k3u1fbpfcp-watermark.image)
 
 
 # get请求
