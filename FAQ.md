@@ -75,18 +75,6 @@ dependencies {
 
 asXxx方法内部是通过RxJava实现的，所以需要你单独依赖RxJava，并告知RxHttp依赖的RxJava版本，如下：
 ```java
-android {
-    defaultConfig {
-        javaCompileOptions {
-            annotationProcessorOptions {
-                arguments = [
-                    //使用asXxx方法时必须，传入你依赖的RxJava版本
-                    rxhttp_rxjava: '3.1.1', 
-                ]
-            }
-        }
-    }
-}
 dependencies {    
     //rxjava2   (RxJava2/Rxjava3二选一，使用asXxx方法时必须)
     implementation 'io.reactivex.rxjava2:rxjava:2.2.8'
@@ -99,6 +87,44 @@ dependencies {
     implementation 'com.github.liujingxing.rxlife:rxlife-rxjava3:2.2.1' //管理RxJava3生命周期，页面销毁，关闭请求
 }
 ```
+<details open>
+<summary>通过kapt告知RxHttp你依赖的RxJava版本</summary>
+ 
+```java
+android {
+    kapt {
+        arguments {
+            //依赖了RxJava时，rxhttp_rxjava参数为必须，传入RxJava版本号
+            arg("rxhttp_rxjava", "3.1.1")  
+        }
+    }
+}
+```
+ 
+</details>
+ 
+<details>
+<summary>通过javaCompileOptions告知RxHttp你依赖的RxJava版本</summary>
+ 
+```java
+android {
+    defaultConfig {
+        javaCompileOptions {
+            annotationProcessorOptions {
+                arguments = [
+                    //使用asXxx方法时必须，传入你依赖的RxJava版本
+                    rxhttp_rxjava: '3.1.1', 
+                ]
+            }
+        }
+    }
+}
+```
+ 
+</details>
+
+`注：kapt/javaCompileOptions二选一，如果集成了kotlin，就使用kapt`
+
 配置好后，rebuild即可
 
 ## token过期，如何处理？
