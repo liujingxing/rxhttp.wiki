@@ -31,7 +31,7 @@ public class RxHttpManager {
 ```java
 RxHttp.get("/service/...")
     .setXmlConverter()   //指定使用XmlConverter，不指定，则使用全局的Converter
-    .asObject(NewsDataXml.class)
+    .asClass(NewsDataXml.class)
     .as(RxLife.asOnMain(this))  //感知生命周期，并在主线程回调
     .subscribe(dataXml -> {
         //成功回调
