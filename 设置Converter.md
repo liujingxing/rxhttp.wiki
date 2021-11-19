@@ -1,3 +1,13 @@
+RxHttp提供了5个Converter，如下：
+```
+//非必须，根据自己需求选择 RxHttp默认内置了GsonConverter
+implementation 'com.github.liujingxing.rxhttp:converter-fastjson:2.7.3'
+implementation 'com.github.liujingxing.rxhttp:converter-jackson:2.7.3'
+implementation 'com.github.liujingxing.rxhttp:converter-moshi:2.7.3'
+implementation 'com.github.liujingxing.rxhttp:converter-protobuf:2.7.3'
+implementation 'com.github.liujingxing.rxhttp:converter-simplexml:2.7.3'
+```
+
 ## 1、设置全局Converter
 在初始化时，配置全局Converter，如下:
 
