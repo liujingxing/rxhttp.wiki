@@ -1,5 +1,5 @@
 RxHttp提供了5个Converter，如下：
-```
+```java
 //非必须，根据自己需求选择 RxHttp默认内置了GsonConverter
 implementation 'com.github.liujingxing.rxhttp:converter-fastjson:2.7.3'
 implementation 'com.github.liujingxing.rxhttp:converter-jackson:2.7.3'
