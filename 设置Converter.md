@@ -35,6 +35,6 @@ RxHttp.get("/service/...")
     .subscribe(dataXml -> {
         //成功回调
     }, error -> {
-        //失败回调
+        //异常回调
     });
 ```
