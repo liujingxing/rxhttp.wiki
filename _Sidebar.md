@@ -1,6 +1,6 @@
 ## [初始化](https://github.com/liujingxing/okhttp-RxHttp/wiki)
 
-## [ksp、kapt、annotationProcessor 区别及用法](https://github.com/liujingxing/rxhttp/wiki/ksp%E3%80%81kapt%E3%80%81annotationProcessor-%E5%8C%BA%E5%88%AB%E5%8F%8A%E7%94%A8%E6%B3%95)
+## [ksp、kapt、annotationProcessor 用法及区别](https://github.com/liujingxing/rxhttp/wiki/ksp%E3%80%81kapt%E3%80%81annotationProcessor-%E7%94%A8%E6%B3%95%E5%8F%8A%E5%8C%BA%E5%88%AB)
 
 ## [配置BaseUrl](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%85%8D%E7%BD%AEBaseUrl)
 
