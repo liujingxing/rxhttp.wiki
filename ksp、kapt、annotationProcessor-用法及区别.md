@@ -48,11 +48,11 @@ ksp、kapt、annotationProcessor都是注解处理器，用于在编译期间，
 
 # 3、不同点
 
-- `annotationProcessor`仅会检索Java代码，且没有用到注解时，不会工作
+- `annotationProcessor`仅会检索Java代码，且没有用到注解时，不会工作；生成的代码在`build/generated/ap_generated_sources`目录下
 
-- `kapt`会检索kotlin/java代码，但kotlin的一些专有属性拿不到，如`const`关键字、伴生对象等在代码层面无法判断，同样的，没有用到注解时，不会工作
+- `kapt`会检索kotlin/java代码，但kotlin的一些专有属性拿不到，如`const`关键字、伴生对象等在代码层面无法判断，同样的，没有用到注解时，不会工作；生成的代码在`build/generated/source/kapt`目录下
 
-- `ksp`则是最新的注解处理器，编译速度号称是`kapt`的2倍有余，切完全弥补了`kapt/annotationProcessor`的缺陷，但纯Java项目用不了，必需要集成kotlin
+- `ksp`则是最新的注解处理器，编译速度号称是`kapt`的2倍有余，切完全弥补了`kapt/annotationProcessor`的缺陷，但纯Java项目用不了，必需要集成kotlin；生成的代码在`build/generated/ksp`目录下
 
 # 4、如何选择
 
