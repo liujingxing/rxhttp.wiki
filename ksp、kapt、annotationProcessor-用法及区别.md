@@ -7,6 +7,29 @@ plugins {
     id("com.google.devtools.ksp") version "1.6.0-1.0.1"
 }
 
+//如需要传参数，选择对应的传参方式即可，可混用
+
+//ksp传参方式
+ksp {
+    arg("rxhttp_rxjava", "3.1.1")
+}
+
+//kapt传参方式
+kapt {
+    arguments {
+        arg("rxhttp_rxjava", "3.1.1")
+    }
+}
+
+//annotationProcessor传参方式，需要在android.defaultConfig标签下使用
+javaCompileOptions {
+    annotationProcessorOptions {
+        arguments = [
+            rxhttp_rxjava: '3.1.1', 
+        ]
+    }
+}
+
 dependencies {
     //三选一
     ksp 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x'
