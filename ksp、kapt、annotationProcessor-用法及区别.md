@@ -7,7 +7,7 @@ plugins {
     id("com.google.devtools.ksp") version "1.6.0-1.0.1"
 }
 
-//当前as不会检索ksp生成的kotlin文件，需要手动添加下
+//当前as不会检索ksp生成的kotlin文件，需要手动添加下，在android.defaultConfig标签下
 sourceSets.main {
     java.srcDir("build/generated/ksp")
 }
