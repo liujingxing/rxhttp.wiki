@@ -7,6 +7,12 @@ plugins {
     id("com.google.devtools.ksp") version "1.6.0-1.0.1"
 }
 
+//当前as不会检索ksp生成的kotlin文件，需要手动添加下
+sourceSets.main {
+    java.srcDir("build/generated/ksp")
+}
+
+
 //如需要传参数，选择对应的传参方式即可，可混用
 
 //ksp传参方式
