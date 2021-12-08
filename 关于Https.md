@@ -22,7 +22,7 @@ OkHttpClient okHttpClient = new OkHttpClient.Builder()
         .sslSocketFactory(sslParams.sSLSocketFactory, sslParams.trustManager)
          //其他配置
         .build();
-RxHttp.init(okHttpClient);
+RxHttpPlugins.init(okHttpClient);
 ```
 
 - 设置具体的证书
@@ -32,7 +32,7 @@ OkHttpClient okHttpClient = new OkHttpClient.Builder()
         .sslSocketFactory(sslParams.sSLSocketFactory, sslParams.trustManager))
          //其他配置
         .build();
-RxHttp.init(okHttpClient);
+RxHttpPlugins.init(okHttpClient);
 ```
 
 
@@ -47,7 +47,7 @@ OkHttpClient okHttpClient = new OkHttpClient.Builder()
         .sslSocketFactory(sslParams.sSLSocketFactory, sslParams.trustManager))
          //其他配置
         .build();
-RxHttp.init(okHttpClient);
+RxHttpPlugins.init(okHttpClient);
 ```
 框架中只是提供了几个实现类，你可以自行实现SSLSocketFactory，传入sslSocketFactory即可。
 
