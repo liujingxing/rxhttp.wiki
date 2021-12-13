@@ -7,9 +7,12 @@ plugins {
     id("com.google.devtools.ksp") version "1.6.0-1.0.1"
 }
 
-//当前as不会检索ksp生成的kotlin文件，需要手动添加下，在android.defaultConfig标签下
-sourceSets.main {
-    java.srcDir("build/generated/ksp")
+//让IDE知道ksp生成的kotlin代码
+kotlin {
+    sourceSets.debug {
+        //如果通过productFlavors配置了多渠道，则配置 /../ksp/xxxDebug/kotlin
+        kotlin.srcDir("build/generated/ksp/debug/kotlin")
+    }
 }
 
 
