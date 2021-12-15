@@ -4,7 +4,7 @@
 //对于annotationProcessor，无需依赖任何插件，ksp/kapt选择对应的插件即可
 plugins {
     // id 'kotlin-kapt'
-    id("com.google.devtools.ksp") version "1.6.0-1.0.1"
+    id("com.google.devtools.ksp") version "1.6.0-1.0.2"
 }
 
 //让IDE知道ksp生成的kotlin代码
@@ -48,7 +48,7 @@ dependencies {
 
 ```
 
-对于ksp，还可以选择`1.5.31-1.0.1`版本(1.5.31是kotlin版本，1.0.1是ksp的真实版本)，这取决于你本地集成的kotlin版本，另外，还需要注意的，目前`ksp 1.0.1`版本要求Gradle 7.2及以上，7.2以下版本会编译报错，这是ksp的[bug](https://github.com/google/ksp/issues/723)，后续版本会修复，暂时可将`gradle-wrapper.properties`文件的`distributionUrl`字段改为`https\://services.gradle.org/distributions/gradle-7.2-bin.zip`即可
+对于ksp，还可以选择`1.6.10-1.0.2`版本(1.6.10是kotlin版本，1.0.2是ksp的真实版本)，这取决于你本地集成的kotlin版本，`ksp 1.0.1`版本在gradle 7.2以下环境，会编译报错，这是ksp的[bug](https://github.com/google/ksp/issues/723)，该问题在`1.0.2`版本已修复
 
 
 # 2、相同点
