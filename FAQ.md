@@ -134,7 +134,7 @@ android {
  
 </details>
 
-`注：kapt/javaCompileOptions二选一，如果集成了kotlin，就使用kapt`
+`注：ksp/kapt/javaCompileOptions选其一`
 
 配置好后，rebuild即可
 
