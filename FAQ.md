@@ -87,16 +87,27 @@ dependencies {
     implementation 'com.github.liujingxing.rxlife:rxlife-rxjava3:2.2.1' //管理RxJava3生命周期，页面销毁，关闭请求
 }
 ```
+
 <details open>
+<summary>通过ksp告知RxHttp你依赖的RxJava版本</summary>
+ 
+```java
+ksp {
+    //依赖了RxJava时，rxhttp_rxjava参数为必须，传入RxJava版本号
+    arg("rxhttp_rxjava", "3.1.1") 
+}
+```
+ 
+</details>
+
+<details>
 <summary>通过kapt告知RxHttp你依赖的RxJava版本</summary>
  
 ```java
-android {
-    kapt {
-        arguments {
-            //依赖了RxJava时，rxhttp_rxjava参数为必须，传入RxJava版本号
-            arg("rxhttp_rxjava", "3.1.1")  
-        }
+kapt {
+    arguments {
+        //依赖了RxJava时，rxhttp_rxjava参数为必须，传入RxJava版本号
+        arg("rxhttp_rxjava", "3.1.1")  
     }
 }
 ```
