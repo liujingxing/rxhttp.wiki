@@ -36,15 +36,19 @@
 检查步骤如下：
 
 1. 检查有没有依赖注解处理器
-如：annotationProcessor 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+如：ksp/kapt/annotationProcessor 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 
 2. 检查依赖`rxhttp-compiler`的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
-3. 如果项目集成了kotlin，请使用`kapt`关键字依赖注解处理器，并且要导入`kotlin-kapt`插件，如下：
-```java
-apply plugin: 'kotlin-kapt'
+3. 如果项目集成了kotlin，请使用`ksp/kapt`关键字依赖注解处理器，并且要导入`kotlin-kapt/ksp`插件，如下：
+```gradle
+plugins {
+    // ksp/kapt choose one
+    // id 'kotlin-kapt'
+    id("com.google.devtools.ksp") version "1.6.10-1.0.2"
+}
 dependencies {
-   kapt 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
+   ksp/kapt 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
 4. 最后rebuild一下项目，这是必须的
