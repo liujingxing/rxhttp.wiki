@@ -1,3 +1,7 @@
+## [常见问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ)
+## [更新日志](https://github.com/liujingxing/okhttp-RxHttp/wiki/更新日志)
+
+
 ## [初始化](https://github.com/liujingxing/okhttp-RxHttp/wiki)
 
 ## [ksp、kapt、annotationProcessor 用法及区别](https://github.com/liujingxing/rxhttp/wiki/ksp%E3%80%81kapt%E3%80%81annotationProcessor-%E7%94%A8%E6%B3%95%E5%8F%8A%E5%8C%BA%E5%88%AB)
@@ -37,8 +41,5 @@
 * [自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#自定义Parser)
 * [自定义Param](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#自定义Param)
 * [自定义Converter](https://github.com/liujingxing/okhttp-RxHttp/wiki/高级功能#自定义Converter)
-
-## [FAQ](https://github.com/liujingxing/okhttp-RxHttp/wiki/FAQ)
-## [更新日志](https://github.com/liujingxing/okhttp-RxHttp/wiki/更新日志)
 
 ## [已知问题](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E5%B7%B2%E7%9F%A5%E9%97%AE%E9%A2%98)
