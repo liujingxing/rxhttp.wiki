@@ -12,7 +12,7 @@ private static OkHttpClient getDefaultOkHttpClient() {
         .build();                                                                      
 }                                                                                      
 ```
-以上代码在`HttpSender`类中可找到
+以上代码在`RxHttpPlugins`类中可找到
 
 
 - 设置可访问所有的https网站
