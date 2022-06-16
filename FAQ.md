@@ -37,8 +37,11 @@
 
 检查步骤如下：
 
-1. 检查是否有依赖`rxhttp-compiler`
-如：`ksp/kapt/annotationProcessor 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x'` (x.x.x为具体版本号)
+1. 检查是否有依赖`rxhttp-compiler`如：
+```gradle
+//x.x.x为具体版本号
+ksp/kapt/annotationProcessor 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x' 
+``` 
 
 2. 检查依赖`rxhttp-compiler`的Module有没有使用以上任一注解，如果没有，请手动使用其中一个
 
