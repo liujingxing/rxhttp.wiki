@@ -27,11 +27,13 @@
 
 ***@Override、[@DefaultDomain](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#defaultdomain)、[@Doman](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#domain)、[@Param](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89param)、[@Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89parser)、[@OkClient](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#okclient)、[@Converter](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#converter)***
 
-`rxhttp-compiler`会在编译期间检索以上7个注解，如果一个注解都未检索到，就不会工作，也就不会生成RxHttp类；
+如果你使用`kapt/annotationProcessor`依赖`rxhttp-compiler`，则会在编译期间检索以上7个注解，如果一个注解都未检索到，就不会工作(ksp检索不到注解，照样工作)，也就不会生成RxHttp类；
 
 对于大部分人来说，项目中都会用到`@Override`注解，所以我们无需手动添加任何注解就可以，但如果你是新建子Module，并在该module依赖了`rxhttp-compiler`,则需要手动使用以上任一注解
 
  **注意：rxhttp-compiler只会在本Module检索注解，故请不要在A Module依赖rxhttp-compiler，却在B Module使用以上任一注解，即使A依赖B或者B依赖A**
+
+[ksp、kapt、annotationProcessor 用法及区别](https://github.com/liujingxing/rxhttp/wiki/ksp%E3%80%81kapt%E3%80%81annotationProcessor-%E7%94%A8%E6%B3%95%E5%8F%8A%E5%8C%BA%E5%88%AB)
 
 检查步骤如下：
 
@@ -45,7 +47,7 @@
 plugins {
     // ksp/kapt choose one
     // id 'kotlin-kapt'
-    id("com.google.devtools.ksp") version "1.6.10-1.0.2"
+    id 'com.google.devtools.ksp' version '1.6.21-1.0.5'   //1.6.21为kotlin版本号，1.0.5为ksp版本号
 }
 dependencies {
    ksp/kapt 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
