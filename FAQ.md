@@ -51,7 +51,37 @@ dependencies {
    ksp/kapt 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
 }
 ```
-4. 最后rebuild一下项目，这是必须的
+
+4. 如果你使用`ksp`依赖`rxhttp-compiler`,还需要通过以下代码告诉`Android Studio`知道ksp生成的kotlin代码路径，如下：
+
+```gradle
+
+//gradle 插件4.x及以下版本，在android.defaultConfig标签
+sourceSets.debug {
+    java.srcDir("build/generated/ksp/debug/kotlin")
+}
+
+//gradle 插件4.x以上版本
+kotlin {
+    sourceSets.debug {
+        //如果通过productFlavors配置了多渠道，则配置 /build/generated/ksp/xxxDebug/kotlin 其中xxx就是渠道号
+        kotlin.srcDir("build/generated/ksp/debug/kotlin")
+    }
+} 
+
+//当然，如果你通过productFlavors配置了多渠道，也可通过以下方式动态告知Android studio 
+android.applicationVariants.all { variant ->                              
+    if (variant.buildType.name == 'debug') {                              
+        sourceSets {                                                      
+            main {                                                        
+                java.srcDir("build/generated/ksp/${variant.name}/kotlin") 
+            }                                                             
+        }                                                                 
+    }                                                                     
+}                                                                         
+```
+
+5. 最后rebuild一下项目，这是必须的
 
 经过以上步骤，就会在`build`文件夹下生成RxHttp类，然而，少部分人的项目会将`build`文件夹设置为忽略，如下：
 
