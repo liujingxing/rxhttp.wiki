@@ -52,7 +52,7 @@ dependencies {
 }
 ```
 
-4. 如果你使用`ksp`依赖`rxhttp-compiler`,还需要通过以下代码告诉`Android Studio`知道ksp生成的kotlin代码路径，如下：
+4. 如果你使用`ksp`依赖`rxhttp-compiler`,还需要通过以下代码告诉`Android Studio`ksp生成的kotlin代码路径，如下：
 
 ```gradle
 
