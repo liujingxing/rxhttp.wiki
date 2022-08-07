@@ -1,11 +1,12 @@
-RxHttp提供了5个Converter，如下：
-```java
+RxHttp提供了6个Converter，如下：
+```kotlin
 //非必须，根据自己需求选择 RxHttp默认内置了GsonConverter
-implementation 'com.github.liujingxing.rxhttp:converter-fastjson:2.8.7'
-implementation 'com.github.liujingxing.rxhttp:converter-jackson:2.8.7'
-implementation 'com.github.liujingxing.rxhttp:converter-moshi:2.8.7'
-implementation 'com.github.liujingxing.rxhttp:converter-protobuf:2.8.7'
-implementation 'com.github.liujingxing.rxhttp:converter-simplexml:2.8.7'
+implementation "com.github.liujingxing.rxhttp:converter-serialization:$rxhttp_version"
+implementation "com.github.liujingxing.rxhttp:converter-fastjson:$rxhttp_version"
+implementation "com.github.liujingxing.rxhttp:converter-jackson:$rxhttp_version"
+implementation "com.github.liujingxing.rxhttp:converter-moshi:$rxhttp_version"
+implementation "com.github.liujingxing.rxhttp:converter-protobuf:$rxhttp_version"
+implementation "com.github.liujingxing.rxhttp:converter-simplexml:$rxhttp_version"
 ```
 
 ## 1、设置全局Converter
