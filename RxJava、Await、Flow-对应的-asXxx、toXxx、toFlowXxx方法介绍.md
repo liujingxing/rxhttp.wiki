@@ -10,6 +10,6 @@
 | 下载| `asDownload(String)`| `toDownload(String)`| `toFlow(String)`|
 | 断点下载|`asAppendDownload(String)`|`toDownload(String, Boolean)` | `toFlow(String, Boolean)`|
 | Android 10下载| `asDownload(Context, Uri)`| `toDownload(Context, Uri)`| `toFlow(Context, Uri)`|
-| Android 10断点下载|`asAppendDownload(Context, Uri)` | `toDownload(Context, Uri, Boolead)`| `toFlow(Context, Uri, Boolean)`|
+| Android 10断点下载|`asAppendDownload(Context, Uri)` | `toDownload(Context, Uri, Boolean)`| `toFlow(Context, Uri, Boolean)`|
 | 下载进度监听| 以上下载方法均支持传入进度回调接口| 同理| 同理|
 | 上传进度监听| asXxx方法前调用<br>`upload(progressCallback)`| toXxx方法前调用<br>`upload(CoroutineScope, progressCallback)`<br>但不推荐，Flow性能更优 | `toFlow<T> { 进度回调 }`|
