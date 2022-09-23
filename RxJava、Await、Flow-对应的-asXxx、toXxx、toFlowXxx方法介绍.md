@@ -147,51 +147,51 @@
 
 ```Java
 RxHttp.get("/server/...")
-    .toAwait<OkResponse<User>>()
-    .awaitResult {
-        val user = it.body()
-        val response = it.raw()
-        val headers = it.headers()
-    }
+  .toAwait<OkResponse<User>>()
+  .awaitResult {
+    val user = it.body()
+    val response = it.raw()
+    val headers = it.headers()
+  }
 ```
 </td>
 <td>
 
 ```Java
 RxHttp.get("/server/...")
-    .toFlow<OkResponse<User>>()
-    .collect {
-        val user = it.body()
-        val response = it.raw()
-        val headers = it.headers()
-    }
+  .toFlow<OkResponse<User>>()
+  .collect {
+    val user = it.body()
+    val response = it.raw()
+    val headers = it.headers()
+  }
 ```
 </td>
 <td>
 
 ```Java
 ParameterizedTypeImpl type = ParameterizedTypeImpl
-    .get(OkResponse.class, User.class);
+  .get(OkResponse.class, User.class);
 
 RxHttp.get("/server/...")
-    .<OkResponse<User>>toObservable(type)
-    .subscribe(okResponse -> {
-        val user = it.body()
-        val response = it.raw()
-        val headers = it.headers()
-    });
+  .<OkResponse<User>>toObservable(type)
+  .subscribe(okResponse -> {
+    val user = it.body()
+    val response = it.raw()
+    val headers = it.headers()
+  });
 ```
 </td>
 <td>
 
 ```Java
 RxHttp.get("/server/...")
-    .toObservable<OkResponse<User>>()
-    .subscribe {
-        val user = it.body()
-        val response = it.raw()
-        val headers = it.headers()
-    }
+  .toObservable<OkResponse<User>>()
+  .subscribe {
+    val user = it.body()
+    val response = it.raw()
+    val headers = it.headers()
+  }
 ```
 </td>
 </tr>
@@ -208,17 +208,17 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-    .toAwait("本地绝对路径") {
-        //下载进度回调
-    }
-    ...
+  .toAwait("本地绝对路径") {
+    //下载进度回调
+  }
+  ...
 
 //断点下载
 RxHttp.get("/server/...")
-    .toAwait("本地绝对路径", true) {
-        //下载进度回调
-    }
-    ...
+  .toAwait("本地绝对路径", true) {
+    //下载进度回调
+  }
+  ...
 ```
 </td>
 <td>
@@ -226,17 +226,17 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-    .toFlow("本地绝对路径") {
-        //下载进度回调
-    }
-    ...
+  .toFlow("本地绝对路径") {
+    //下载进度回调
+  }
+  ...
 
 //断点下载
 RxHttp.get("/server/...")
-    .toFlow("本地绝对路径", true) {
-        //下载进度回调
-    }
-    ...
+  .toFlow("本地绝对路径", true) {
+    //下载进度回调
+  }
+  ...
 ```
 </td>
 <td>
@@ -244,19 +244,19 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-    .toObservable("本地绝对路径")
-    .onProgress(AndroidSchedulers.mainThread(), p -> {
-        //下载进度回调
-    })
-    ...
+  .toObservable("本地绝对路径")
+  .onProgress(AndroidSchedulers.mainThread(), p -> {
+    //下载进度回调
+  })
+  ...
 
 //断点下载
 RxHttp.get("/server/...")
-    .toObservable("本地绝对路径", true)
-    .onProgress(AndroidSchedulers.mainThread(), p -> {
-        //下载进度回调
-    })
-    ...
+  .toObservable("本地绝对路径", true)
+  .onProgress(AndroidSchedulers.mainThread(), p -> {
+    //下载进度回调
+  })
+  ...
 ```
 </td>
 <td>
@@ -264,19 +264,19 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-    .toObservable("本地绝对路径")
-    .onProgress(AndroidSchedulers.mainThread()) {
-        //下载进度回调
-    }
-    ...
+  .toObservable("本地绝对路径")
+  .onProgress(AndroidSchedulers.mainThread()) {
+    //下载进度回调
+  }
+  ...
 
 //断点下载
 RxHttp.get("/server/...")
-    .toObservable("本地绝对路径", true)
-    .onProgress(AndroidSchedulers.mainThread()) {
-        //下载进度回调
-    }
-    ...
+  .toObservable("本地绝对路径", true)
+  .onProgress(AndroidSchedulers.mainThread()) {
+    //下载进度回调
+  }
+  ...
 ```
 </td>
 </tr>
@@ -293,7 +293,7 @@ RxHttp.get("/server/...")
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toAwait(Context, Uri, true) { 
-    //进度回调 
+  //进度回调 
 }
 ```
 </td>
@@ -302,7 +302,7 @@ toAwait(Context, Uri, true) {
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toFlow(Context, Uri, true) { 
-    //进度回调 
+  //进度回调 
 }  
 ```
 </td>
@@ -340,32 +340,32 @@ toObservable(Context, Uri, true)
 
 ```Java
 RxHttp.postXxx("")
-    .toFlow<T> {
-        //进度回调 
-    }
-    ...
+  .toFlow<T> {
+    //进度回调 
+  }
+  ...
 ```
 </td>
 <td>
 
 ```Java
 RxHttp.postXxx("")
-    .toObservableXxx(T.class)
-    .onProgress(AndroidSchedulers.mainThread(), p -> { 
-        //进度回调 
-    })      
-    ...
+  .toObservableXxx(T.class)
+  .onProgress(AndroidSchedulers.mainThread(), p -> { 
+    //进度回调 
+  })      
+  ...
 ```
 </td>
 <td>
 
 ```Java
 RxHttp.postXxx("")
-    .toObservableXxx<T>()
-    .onProgress(AndroidSchedulers.mainThread()) {
-        //进度回调 
-    }
-    ...
+  .toObservableXxx<T>()
+  .onProgress(AndroidSchedulers.mainThread()) {
+    //进度回调 
+  }
+  ...
 ```
 </td>
 </tr>
