@@ -10,6 +10,34 @@
      <th align="center">RxJava<br>(kotlin)</th>
   </tr>
 
+
+<tr>
+<td align="center">
+
+```获取自定义解析器返回值```
+</td>
+
+<td align="center">
+
+```toAwait(Parser)```
+</td>
+<td align="center">
+
+```toFlow(Parser)```
+</td>
+<td align="center">
+
+```toObservable(Parser)```
+</td>
+<td align="center">
+
+```toObservable(Parser)```
+</td>
+</tr>
+
+
+
+
 <tr>
 <td align="center">
 
@@ -93,214 +121,207 @@
 
 <td align="center">
 
-```toAwaitBitmap()```
+```toAwait<Bitmap>()```
 </td>
 <td align="center">
 
-```toFlowBitmap()```
+```toFlow<Bitmap>()```
 </td>
 <td align="center">
 
-```toObservableBitmap()```
+```toObservable(Bitmap.class)```
 </td>
 <td align="center">
 
-```toObservableBitmap()```
+```toObservable<Bitmap>()```
 </td>
 </tr>
 
 <tr>
 <td align="center">
 
-```获取响应头Headers```
+```同时获取Bean类、okhttp3.Headers、okhttp3.Response```
 </td>
 
-<td align="center">
+<td>
 
-```toAwaitHeaders()```
+```Java
+RxHttp.get("/server/...")
+    .toAwait<OkResponse<User>>()
+    .awaitResult {
+        val user = it.body()
+        val response = it.raw()
+        val headers = it.headers()
+    }
+```
 </td>
-<td align="center">
+<td>
 
-```toFlowHeaders()```
+```Java
+RxHttp.get("/server/...")
+    .toFlow<OkResponse<User>>()
+    .collect {
+        val user = it.body()
+        val response = it.raw()
+        val headers = it.headers()
+    }
+```
 </td>
-<td align="center">
+<td>
 
-```toObservableHeaders()```
+```Java
+ParameterizedTypeImpl type = ParameterizedTypeImpl
+    .get(OkResponse.class, User.class);
+
+RxHttp.get("/server/...")
+    .<OkResponse<User>>toObservable(type)
+    .subscribe(okResponse -> {
+        val user = it.body()
+        val response = it.raw()
+        val headers = it.headers()
+    });
+```
 </td>
-<td align="center">
+<td>
 
-```toObservableHeaders()```
+```Java
+RxHttp.get("/server/...")
+    .toObservable<OkResponse<User>>()
+    .subscribe {
+        val user = it.body()
+        val response = it.raw()
+        val headers = it.headers()
+    }
+```
 </td>
 </tr>
-
 
 
 <tr>
 <td align="center">
 
-```获取okhttp3.Response```
+```下载/断点下载/带进度下载```
 </td>
 
-<td align="center">
+<td>
 
-```toAwaitOkResponse()```
+```Java
+//普通下载
+RxHttp.get("/server/...")
+    .toAwait("本地绝对路径") {
+        //下载进度回调
+    }
+    ...
+
+//断点下载
+RxHttp.get("/server/...")
+    .toAwait("本地绝对路径", true) {
+        //下载进度回调
+    }
+    ...
+```
 </td>
-<td align="center">
+<td>
 
-```toFlowOkResponse()```
+```Java
+//普通下载
+RxHttp.get("/server/...")
+    .toFlow("本地绝对路径") {
+        //下载进度回调
+    }
+    ...
+
+//断点下载
+RxHttp.get("/server/...")
+    .toFlow("本地绝对路径", true) {
+        //下载进度回调
+    }
+    ...
+```
 </td>
-<td align="center">
+<td>
 
-```toObservableOkResponse()```
+```Java
+//普通下载
+RxHttp.get("/server/...")
+    .toObservable("本地绝对路径")
+    .onProgress(AndroidSchedulers.mainThread(), p -> {
+        //下载进度回调
+    })
+    ...
+
+//断点下载
+RxHttp.get("/server/...")
+    .toObservable("本地绝对路径", true)
+    .onProgress(AndroidSchedulers.mainThread(), p -> {
+        //下载进度回调
+    })
+    ...
+```
 </td>
-<td align="center">
+<td>
 
-```toObservableOkResponse()```
+```Java
+//普通下载
+RxHttp.get("/server/...")
+    .toObservable("本地绝对路径")
+    .onProgress(AndroidSchedulers.mainThread()) {
+        //下载进度回调
+    }
+    ...
+
+//断点下载
+RxHttp.get("/server/...")
+    .toObservable("本地绝对路径", true)
+    .onProgress(AndroidSchedulers.mainThread()) {
+        //下载进度回调
+    }
+    ...
+```
 </td>
 </tr>
-
 
 
 <tr>
 <td align="center">
 
-```获取自定义解析器返回值```
+```Android 10下载/断点下载/带进度下载```
 </td>
 
-<td align="center">
+<td>
 
-```toAwait(Parser)```
+```Java
+//断点下载，普通下载第3个参数不传即可
+toAwait(Context, Uri, true) { 
+    //进度回调 
+}
+```
 </td>
-<td align="center">
+<td>
 
-```toFlow(Parser)```
+```Java
+//断点下载，普通下载第3个参数不传即可
+toFlow(Context, Uri, true) { 
+    //进度回调 
+}  
+```
 </td>
-<td align="center">
+<td>
 
-```toObservable(Parser)```
+```Java
+//断点下载，普通下载第3个参数不传即可
+toObservable(Context, Uri, true) 
+//进度回调同上onProgress方法
+```
 </td>
-<td align="center">
+<td>
 
-```toObservable(Parser)```
+```Java
+//断点下载，普通下载第3个参数不传即可
+toObservable(Context, Uri, true) 
+//进度回调同上onProgress方法
+```
 </td>
-</tr>
-
-
-
-<tr>
-<td align="center">
-
-```下载```
-</td>
-
-<td align="center">
-
-```toAwait(String)```
-</td>
-<td align="center">
-
-```toFlow(String)```
-</td>
-<td align="center">
-
-```toObservable(String)```
-</td>
-<td align="center">
-
-```toObservable(String)```
-</td>
-</tr>
-
-
-
-<tr>
-<td align="center">
-
-```断点下载```
-</td>
-
-<td align="center">
-
-```toAwait(String, Boolean)```
-</td>
-<td align="center">
-
-```toFlow(String, Boolean)```
-</td>
-<td align="center">
-
-```toObservable(String, boolean)```
-</td>
-<td align="center">
-
-```toObservable(String, Boolean)```
-</td>
-</tr>
-
-
-
-<tr>
-<td align="center">
-
-```Android 10下载```
-</td>
-
-<td align="center">
-
-```toAwait(Context, Uri)```
-</td>
-<td align="center">
-
-```toFlow(Context, Uri)```
-</td>
-<td align="center">
-
-```toObservable(Context, Uri)```
-</td>
-<td align="center">
-
-```toObservable(Context, Uri)```
-</td>
-</tr>
-
-
-
-<tr>
-<td align="center">
-
-```Android 10断点下载```
-</td>
-
-<td align="center">
-
-```toAwait(Context, Uri, Boolean)```
-</td>
-<td align="center">
-
-```toFlow(Context, Uri, Boolean)```
-</td>
-<td align="center">
-
-```toObservable(Context, Uri, boolean)```
-</td>
-<td align="center">
-
-```toObservable(Context, Uri, Boolean)```
-</td>
-</tr>
-
-
-
-<tr>
-<td align="center">
-
-```下载进度监听```
-</td>
-<td align="center" colspan=4>
-
-```以上下载方法均有重载的方法，支持最后一个参数传入进度回调接口```
-</td>
-
 </tr>
 
 
@@ -311,21 +332,13 @@
 ```上传进度监听```
 </td>
 
-<td>
+<td align="center">
 
-```java
-//不推荐，推荐Flow性能更优
-RxHttp.postXxx("")
-    .upload(CoroutineScope) {
-        //进度回调 
-    }
-    .toAwaitXxx()
-    ...
-```
+```无，请使用Flow替代```
 </td>
 <td>
 
-```java
+```Java
 RxHttp.postXxx("")
     .toFlow<T> {
         //进度回调 
@@ -335,10 +348,10 @@ RxHttp.postXxx("")
 </td>
 <td>
 
-```java
+```Java
 RxHttp.postXxx("")
-    .toObservableXxx()
-    .onUploadProgress(progress -> { 
+    .toObservableXxx(T.class)
+    .onProgress(AndroidSchedulers.mainThread(), p -> { 
         //进度回调 
     })      
     ...
@@ -346,10 +359,10 @@ RxHttp.postXxx("")
 </td>
 <td>
 
-```java
+```Java
 RxHttp.postXxx("")
-    .toObservableXxx()
-    .onUploadProgress {
+    .toObservableXxx<T>()
+    .onProgress(AndroidSchedulers.mainThread()) {
         //进度回调 
     }
     ...
