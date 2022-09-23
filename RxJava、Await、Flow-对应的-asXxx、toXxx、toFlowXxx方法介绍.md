@@ -176,9 +176,9 @@ ParameterizedTypeImpl type = ParameterizedTypeImpl
 RxHttp.get("/server/...")
   .<OkResponse<User>>toObservable(type)
   .subscribe(okResponse -> {
-    val user = it.body()
-    val response = it.raw()
-    val headers = it.headers()
+    User user = okResponse.body()
+    Response response = okResponse.raw()
+    Headers headers = okResponse.headers()
   });
 ```
 </td>
