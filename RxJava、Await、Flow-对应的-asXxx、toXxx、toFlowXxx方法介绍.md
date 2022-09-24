@@ -175,10 +175,10 @@ Type type = ParameterizedTypeImpl
 
 RxHttp.get("/server/...")
   .<OkResponse<User>>toObservable(type)
-  .subscribe(okResponse -> {
-    User user = okResponse.body()
-    Response response = okResponse.raw()
-    Headers headers = okResponse.headers()
+  .subscribe(res -> {
+    User user = res.body()
+    Response response = res.raw()
+    Headers headers = res.headers()
   });
 ```
 </td>
@@ -245,7 +245,7 @@ RxHttp.get("/server/...")
 //普通下载
 RxHttp.get("/server/...")
   .toObservable("本地绝对路径")
-  .onProgress(AndroidSchedulers.mainThread(), p -> {
+  .onMainProgress(p -> {
     //下载进度回调
   })
   ...
@@ -253,7 +253,7 @@ RxHttp.get("/server/...")
 //断点下载
 RxHttp.get("/server/...")
   .toObservable("本地绝对路径", true)
-  .onProgress(AndroidSchedulers.mainThread(), p -> {
+  .onMainProgress(p -> {
     //下载进度回调
   })
   ...
@@ -265,7 +265,7 @@ RxHttp.get("/server/...")
 //普通下载
 RxHttp.get("/server/...")
   .toObservable("本地绝对路径")
-  .onProgress(AndroidSchedulers.mainThread()) {
+  .onMainProgress {
     //下载进度回调
   }
   ...
@@ -273,7 +273,7 @@ RxHttp.get("/server/...")
 //断点下载
 RxHttp.get("/server/...")
   .toObservable("本地绝对路径", true)
-  .onProgress(AndroidSchedulers.mainThread()) {
+  .onMainProgress {
     //下载进度回调
   }
   ...
@@ -311,7 +311,7 @@ toFlow(Context, Uri, true) {
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toObservable(Context, Uri, true) 
-//进度回调同上onProgress方法
+//进度回调同上onMainProgress方法
 ```
 </td>
 <td>
@@ -319,7 +319,7 @@ toObservable(Context, Uri, true)
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toObservable(Context, Uri, true) 
-//进度回调同上onProgress方法
+//进度回调同上onMainProgress方法
 ```
 </td>
 </tr>
@@ -351,7 +351,7 @@ RxHttp.postXxx("")
 ```Java
 RxHttp.postXxx("")
   .toObservableXxx(T.class)
-  .onProgress(AndroidSchedulers.mainThread(), p -> { 
+  .onMainProgress(p -> { 
     //进度回调 
   })      
   ...
@@ -362,7 +362,7 @@ RxHttp.postXxx("")
 ```Java
 RxHttp.postXxx("")
   .toObservableXxx<T>()
-  .onProgress(AndroidSchedulers.mainThread()) {
+  .onMainProgress {
     //进度回调 
   }
   ...
