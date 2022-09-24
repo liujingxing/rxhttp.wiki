@@ -170,7 +170,7 @@ RxHttp.get("/server/...")
 <td>
 
 ```Java
-ParameterizedTypeImpl type = ParameterizedTypeImpl
+Type type = ParameterizedTypeImpl
   .get(OkResponse.class, User.class);
 
 RxHttp.get("/server/...")
