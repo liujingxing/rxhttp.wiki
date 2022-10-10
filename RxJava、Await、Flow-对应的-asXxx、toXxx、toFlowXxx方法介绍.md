@@ -41,6 +41,33 @@
 <tr>
 <td align="center">
 
+```自定义解析器```
+</td>
+
+<td align="center">
+
+```toAwaitXxx<T>()```
+</td>
+<td align="center">
+
+```toFlowXxx<T>()```
+</td>
+<td align="center">
+
+```toObservableXxx(Class<T>)```
+</td>
+<td align="center">
+
+```toObservableXxx<T>()```
+</td>
+</tr>
+
+
+
+
+<tr>
+<td align="center">
+
 ```获取String```
 </td>
 <td align="center">
@@ -208,14 +235,14 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-  .toAwait("本地绝对路径") {
+  .toDownloadAwait("本地绝对路径") {
     //下载进度回调
   }
   ...
 
 //断点下载
 RxHttp.get("/server/...")
-  .toAwait("本地绝对路径", true) {
+  .toDownloadAwait("本地绝对路径", true) {
     //下载进度回调
   }
   ...
@@ -226,14 +253,14 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-  .toFlow("本地绝对路径") {
+  .toDownloadFlow("本地绝对路径") {
     //下载进度回调
   }
   ...
 
 //断点下载
 RxHttp.get("/server/...")
-  .toFlow("本地绝对路径", true) {
+  .toDownloadFlow("本地绝对路径", true) {
     //下载进度回调
   }
   ...
@@ -244,7 +271,7 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-  .toObservable("本地绝对路径")
+  .toDownloadObservable("本地绝对路径")
   .onMainProgress(p -> {
     //下载进度回调
   })
@@ -252,7 +279,7 @@ RxHttp.get("/server/...")
 
 //断点下载
 RxHttp.get("/server/...")
-  .toObservable("本地绝对路径", true)
+  .toDownloadObservable("本地绝对路径", true)
   .onMainProgress(p -> {
     //下载进度回调
   })
@@ -264,7 +291,7 @@ RxHttp.get("/server/...")
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-  .toObservable("本地绝对路径")
+  .toDownloadObservable("本地绝对路径")
   .onMainProgress {
     //下载进度回调
   }
@@ -272,7 +299,7 @@ RxHttp.get("/server/...")
 
 //断点下载
 RxHttp.get("/server/...")
-  .toObservable("本地绝对路径", true)
+  .toDownloadObservable("本地绝对路径", true)
   .onMainProgress {
     //下载进度回调
   }
@@ -292,7 +319,7 @@ RxHttp.get("/server/...")
 
 ```Java
 //断点下载，普通下载第3个参数不传即可
-toAwait(Context, Uri, true) { 
+toDownloadAwait(Context, Uri, true) { 
   //进度回调 
 }
 ```
@@ -301,7 +328,7 @@ toAwait(Context, Uri, true) {
 
 ```Java
 //断点下载，普通下载第3个参数不传即可
-toFlow(Context, Uri, true) { 
+toDownloadFlow(Context, Uri, true) { 
   //进度回调 
 }  
 ```
@@ -310,7 +337,7 @@ toFlow(Context, Uri, true) {
 
 ```Java
 //断点下载，普通下载第3个参数不传即可
-toObservable(Context, Uri, true) 
+toDownloadObservable(Context, Uri, true) 
 //进度回调同上onMainProgress方法
 ```
 </td>
@@ -318,7 +345,7 @@ toObservable(Context, Uri, true)
 
 ```Java
 //断点下载，普通下载第3个参数不传即可
-toObservable(Context, Uri, true) 
+toDownloadObservable(Context, Uri, true) 
 //进度回调同上onMainProgress方法
 ```
 </td>
