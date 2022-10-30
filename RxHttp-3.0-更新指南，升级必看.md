@@ -1,6 +1,6 @@
 # 1、默认`OkHttpClient`更改
 
-在3.0版本之前，默认支持https，配置如下：
+在3.0版本之前，默认支持自签名的https，配置如下：
 
 ```java
 //Default OkHttpClient object in RxHttp                                      
@@ -15,7 +15,7 @@ private static OkHttpClient getDefaultOkHttpClient() {
         .build();                                                            
 }                                                                            
 ```
-3.0版本则取消对https的默认支持，更改后的如下：
+3.0版本则取消对自签名https的默认支持，更改后的如下：
 ```java
 //Default OkHttpClient object in RxHttp               
 private static OkHttpClient getDefaultOkHttpClient() {
