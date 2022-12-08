@@ -368,7 +368,7 @@ toDownloadObservable(Context, Uri, true)
 ```Java
 RxHttp.postXxx("")
   .toFlow<T> {
-    //进度回调 
+    //上传进度回调 
   }
   ...
 ```
@@ -379,7 +379,7 @@ RxHttp.postXxx("")
 RxHttp.postXxx("")
   .toObservableXxx(T.class)
   .onMainProgress(p -> { 
-    //进度回调 
+    //上传进度回调 
   })      
   ...
 ```
@@ -390,7 +390,7 @@ RxHttp.postXxx("")
 RxHttp.postXxx("")
   .toObservableXxx<T>()
   .onMainProgress {
-    //进度回调 
+    //上传进度回调 
   }
   ...
 ```
