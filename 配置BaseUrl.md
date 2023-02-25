@@ -15,13 +15,13 @@ public class Url {
 ```java
 //更改前 url = "https://www.wanandroid.com/service/..."
 RxHttp.get("/service/...")
-    .asString()  
+    .toObservableString()  
     .subscribe();
     
 Url.baseUrl = "https://www.qq.com"; //动态更改默认域名，改完立即生效，非默认域名同理
 //更改后 url = "https://www.qq.com/service/..."
 RxHttp.get("/service/...")
-    .asString()  
+    .toObservableString()  
     .subscribe();
 ```
 
@@ -50,25 +50,25 @@ public class Url {
 //使用默认域名，则无需添加任何额外代码
 //此时 url = "https://www.wanandroid.com/service/..." 
 RxHttp.get("/service/...")
-    .asString()  
+    .toObservableString()  
     .subscribe();
     
 //手动输入域名，此时 url = "https://www.mi.com/service/..."
 RxHttp.get("https://www.mi.com/service/...")
-    .asString()  
+    .toObservableString()  
     .subscribe();
 
 //手动输入域名时，若再次指定域名，则无效
 //此时 url = "https://www.mi.com/service/..."
 RxHttp.get("https://www.mi.com/service/...")
     .setDomainToBaseUrlBaiduIfAbsent()  //此时指定Baidu域名无效
-    .asString()  
+    .toObservableString()  
     .subscribe();
     
 //使用谷歌域名，此时 url = "https://www.google.com/service/..."       
 RxHttp.get("/service/...")
     .setDomainToBaseUrlGoogleIfAbsent() //指定使用Google域名
-    .asString()  
+    .toObservableString()  
     .subscribe();
 ```
 
