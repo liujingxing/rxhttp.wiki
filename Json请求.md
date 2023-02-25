@@ -37,7 +37,7 @@ RxHttp.postJson("/article/list/0/json")
     .add("interest", interestList) //添加数组对象                                    
     .add("location", new Location(120.6788, 30.7866))  //添加位置对象                
     .addJsonElement("address", address) //通过字符串添加一个对象                          
-    .asString()                                                                
+    .toObservableString()                                                                
     .subscribe(s -> {
         //成功回调
     }, throwable -> {
@@ -79,7 +79,7 @@ RxHttp.postJsonArray("/article/list/0/json")
     .add(new Name("李四"))                     
     .addJsonElement(json)     
     .addAll(names)                           
-    .asString()                              
+    .toObservableString()                              
     .subscribe(s -> {
         //成功回调
     }, throwable -> {
