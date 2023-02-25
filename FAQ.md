@@ -4,11 +4,11 @@
 
 [使用了相关注解，没生成相关方法？](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E4%BD%BF%E7%94%A8%E4%BA%86%E7%9B%B8%E5%85%B3%E6%B3%A8%E8%A7%A3%E6%B2%A1%E7%94%9F%E6%88%90%E7%9B%B8%E5%85%B3%E6%96%B9%E6%B3%95)
 
-[集成了RxHttp，却找不到asResponse(Class<T>)方法？](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
+[集成了RxHttp，却找不到toObservableResponse(Class<T>)方法？](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E9%9B%86%E6%88%90%E4%BA%86rxhttp%E5%8D%B4%E6%89%BE%E4%B8%8D%E5%88%B0asresponseclasst%E6%96%B9%E6%B3%95)
 
 [关于超时问题](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E5%85%B3%E4%BA%8E%E8%B6%85%E6%97%B6%E9%97%AE%E9%A2%98)
 
-[生成了RxHttp类，却没有asXxx方法?](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E7%94%9F%E6%88%90%E4%BA%86rxhttp%E7%B1%BB%E5%8D%B4%E6%B2%A1%E6%9C%89asxxx%E6%96%B9%E6%B3%95)
+[生成了RxHttp类，却没有toObservableXxx方法?](https://github.com/liujingxing/rxhttp/wiki/FAQ#%E7%94%9F%E6%88%90%E4%BA%86rxhttp%E7%B1%BB%E5%8D%B4%E6%B2%A1%E6%9C%89asxxx%E6%96%B9%E6%B3%95)
 
 [token过期，如何处理？](https://github.com/liujingxing/rxhttp/wiki/FAQ#token%E8%BF%87%E6%9C%9F%E5%A6%82%E4%BD%95%E5%A4%84%E7%90%86)
 
@@ -50,7 +50,7 @@ ksp/kapt/annotationProcessor 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.
 plugins {
     // ksp/kapt choose one
     // id 'kotlin-kapt'
-    id 'com.google.devtools.ksp' version '1.6.21-1.0.5'   //1.6.21为kotlin版本号，1.0.5为ksp版本号
+    id 'com.google.devtools.ksp' version '1.8.0-1.0.9'   //1.8.0为kotlin版本号，1.0.9为ksp版本号
 }
 dependencies {
    ksp/kapt 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
@@ -106,24 +106,26 @@ android.applicationVariants.all { variant ->
 
 ***rxhttp-compiler只会在本Module检索注解，检索不到，就不会生成相关方法，故请不要在A Module依赖rxhttp-compiler，却在B Module使用注解***
 
-## 集成了RxHttp，却找不到`asResponse(Class<T>)`方法？
+## 集成了RxHttp，却找不到`toObservableResponse(Class<T>)`方法？
 
-该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
+- 1、该方法是通过RxJava实现的，需要你依赖RxJava
 
-## 生成了RxHttp类，却没有asXxx方法?
+- 2、该方法是通过自定义解析器+注解在编译期间通过`rxhttp-compiler`自动生成的，详情查看[自定义Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89Parser)
 
-asXxx方法内部是通过RxJava实现的，所以需要你单独依赖RxJava，并告知RxHttp依赖的RxJava版本，如下：
+## 生成了RxHttp类，却没有toObservableXxx方法?
+
+toObservableXxx方法内部是通过RxJava实现的，所以需要你单独依赖RxJava，并告知RxHttp你依赖的RxJava版本，如下：
 ```java
 dependencies {    
     //rxjava2   (RxJava2/Rxjava3二选一，使用asXxx方法时必须)
     implementation 'io.reactivex.rxjava2:rxjava:2.2.8'
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
-    implementation 'com.github.liujingxing.rxlife2:rxlife-rxjava2:2.2.1' //管理RxJava2生命周期，页面销毁，关闭请求
+    implementation 'com.github.liujingxing.rxlife2:rxlife-rxjava2:2.2.2' //管理RxJava2生命周期，页面销毁，关闭请求
 
     //rxjava3
-    implementation 'io.reactivex.rxjava3:rxjava:3.1.1'
-    implementation 'io.reactivex.rxjava3:rxandroid:3.0.0'
-    implementation 'com.github.liujingxing.rxlife:rxlife-rxjava3:2.2.1' //管理RxJava3生命周期，页面销毁，关闭请求
+    implementation 'io.reactivex.rxjava3:rxjava:3.1.6'
+    implementation 'io.reactivex.rxjava3:rxandroid:3.0.2'
+    implementation 'com.github.liujingxing.rxlife:rxlife-rxjava3:2.2.2' //管理RxJava3生命周期，页面销毁，关闭请求
 }
 ```
 
@@ -133,7 +135,7 @@ dependencies {
 ```java
 ksp {
     //依赖了RxJava时，rxhttp_rxjava参数为必须，传入RxJava版本号
-    arg("rxhttp_rxjava", "3.1.1") 
+    arg("rxhttp_rxjava", "3.1.6") 
 }
 ```
  
@@ -146,7 +148,7 @@ ksp {
 kapt {
     arguments {
         //依赖了RxJava时，rxhttp_rxjava参数为必须，传入RxJava版本号
-        arg("rxhttp_rxjava", "3.1.1")  
+        arg("rxhttp_rxjava", "3.1.6")  
     }
 }
 ```
@@ -162,8 +164,8 @@ android {
         javaCompileOptions {
             annotationProcessorOptions {
                 arguments = [
-                    //使用asXxx方法时必须，传入你依赖的RxJava版本
-                    rxhttp_rxjava: '3.1.1', 
+                    //使用toObservableXxx方法时必须，传入你依赖的RxJava版本
+                    rxhttp_rxjava: '3.1.6', 
                 ]
             }
         }
@@ -188,7 +190,7 @@ RxHttp默认在IO线程发请求，也默认在IO线程回调，可以通过以�
 ```java
 //方式1 通过RxAndroid
 RxHttp.get("/service/...")                                             
-    .asString()                                                        
+    .toObservableString()                                                        
     .observeOn(AndroidSchedulers.mainThread())  //通过RxAndroid切换主线程     
     .subscribe(s -> {                                                  
                                                                        
@@ -198,7 +200,7 @@ RxHttp.get("/service/...")
                                                                        
 //方式2，通过RxLife                                                                       
 RxHttp.get("/service/...")                                             
-    .asString()                                                        
+    .toObservableString()                                                        
     .as(RxLife.asOnMain(this))  //kotlin 使用lifeOnMain(this)替代       
     .subscribe(s -> {                                                  
                                                                        
@@ -217,7 +219,7 @@ RxHttp.get("/service/...")
 ```java
 //方式1 监听各个回调
 RxHttp.get("/service/...")                                                     
-    .asString()                                                                
+    .toObservableString()                                                                
     .observeOn(AndroidSchedulers.mainThread())   //控制下游在主线程执行                 
     .doOnSubscribe(disposable -> {                                            
         //请求开始                                                                
@@ -254,7 +256,7 @@ public class LoadingObserver<T> implements Observer<T>() {
      }                                                                     
 }                                                                           
 RxHttp.get("/service/...")                                                    
-    .asString()                                                               
+    .toObservableString()                                                               
     .observeOn(AndroidSchedulers.mainThread())   //控制下游在主线程执行                 
     .subscribe(new LoadingObserver<String>());                                                                                                                                            
 ```
@@ -284,7 +286,7 @@ RxHttp.get("/service/...")
 现实开发中，客户端常会遇到不需要`data`字段的接口，例如关注接口，不管成功/失败，我们只需要拿到`code`字段，给出对应的提示即可，所以此时，我们不用管服务端返回的`data`字段是什么样的，因为我们用不上，故我们只需要传入`String`类型去解析`data`字段即可，如下：
 ```java
 RxHttp.get("/service/...")                                             
-    .asResponse(String.class)  //传入String类型，不管服务端返回的data字段是什么类型，都不会解析失败                                            
+    .toObservableResponse(String.class)  //传入String类型，不管服务端返回的data字段是什么类型，都不会解析失败                                            
     .subscribe(s -> {                                                  
                                                                        
     }, throwable -> {                                                  
@@ -297,7 +299,7 @@ RxHttp.get("/service/...")
     public T onParse(okhttp3.Response response) throws IOException {
         Response<String> data = Converter.convertTo(response, Response.class, types)
         T t = data.getData();
-        if (t == null && mType == String.class) {
+        if (t == null && types[0] == String.class) {
             //判断我们传入的泛型是String对象，就给t赋值""字符串，确保t不为null
             t = (T) ""; 
         }
