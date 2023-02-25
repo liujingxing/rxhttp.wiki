@@ -2,14 +2,7 @@
 
 ```java
 private static OkHttpClient getDefaultOkHttpClient() {                                 
-    SSLParams sslParams = HttpsUtils.getSslSocketFactory();                            
-    return new OkHttpClient.Builder()                                                  
-        .connectTimeout(10, TimeUnit.SECONDS)                                          
-        .readTimeout(10, TimeUnit.SECONDS)                                             
-        .writeTimeout(10, TimeUnit.SECONDS)                                            
-        .sslSocketFactory(sslParams.sSLSocketFactory, sslParams.trustManager) //添加信任证书 
-        .hostnameVerifier((hostname, session) -> true) //忽略host验证                      
-        .build();                                                                      
+    return new OkHttpClient.Builder().build();                                                                   
 }                                                                                      
 ```
 以上代码在`RxHttpPlugins`类中可找到
