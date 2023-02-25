@@ -32,7 +32,7 @@ public class RxHttpManager {
 ```java
 RxHttp.get("/service/...")
     .setXmlConverter()   //指定使用XmlConverter，不指定，则使用全局的Converter
-    .asClass(NewsDataXml.class)
+    .toObservable(NewsDataXml.class)
     .subscribe(dataXml -> {
         //成功回调
     }, error -> {
