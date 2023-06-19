@@ -42,7 +42,7 @@ public static void init() {
 
 # 2、缓存功能相关类目录更改
 
-目前由之前的`rxhttp.wrapper.cahce`改为`rxhttp.wrapper.cache`，如有用到，重写导入即可
+目前由之前的`rxhttp.wrapper.cahce`改为`rxhttp.wrapper.cache`，如有用到，重新导入即可
 
 # 3、`asXxx/toXxx/toFlowXxx`方法更改
 
