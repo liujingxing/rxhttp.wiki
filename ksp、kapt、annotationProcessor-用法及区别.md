@@ -4,12 +4,10 @@
 //annotationProcessor无需依赖任何插件，ksp/kapt选择对应的插件即可
 plugins {
     // id 'kotlin-kapt'
-    id("com.google.devtools.ksp") version "1.8.0-1.0.9"
+    id 'com.google.devtools.ksp' version '1.8.0-1.0.9'
 }
 
-
-//如需要传参数，选择对应的传参方式即可，可混用
-
+//ksp/kapt/annotationProcessor 传参方式如下
 //ksp传参方式
 ksp {
     arg("rxhttp_rxjava", "3.1.1")
