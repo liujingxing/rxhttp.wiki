@@ -1,18 +1,10 @@
 # 1、用法
 
 ```java
-//对于annotationProcessor，无需依赖任何插件，ksp/kapt选择对应的插件即可
+//annotationProcessor无需依赖任何插件，ksp/kapt选择对应的插件即可
 plugins {
     // id 'kotlin-kapt'
-    id("com.google.devtools.ksp") version "1.6.0-1.0.2"
-}
-
-//让IDE知道ksp生成的kotlin代码
-kotlin {
-    sourceSets.debug {
-        //如果通过productFlavors配置了多渠道，则配置 /../ksp/xxxDebug/kotlin
-        kotlin.srcDir("build/generated/ksp/debug/kotlin")
-    }
+    id("com.google.devtools.ksp") version "1.8.0-1.0.9"
 }
 
 
@@ -48,7 +40,7 @@ dependencies {
 
 ```
 
-对于ksp，还可以选择`1.6.10-1.0.2`版本(1.6.10是kotlin版本，1.0.2是ksp的真实版本)，这取决于你本地集成的kotlin版本，`ksp 1.0.1`版本在gradle 7.2以下环境，会编译报错，这是ksp的[bug](https://github.com/google/ksp/issues/723)，该问题在`1.0.2`版本已修复
+对于ksp`1.8.0-1.0.9`版本, 1.8.0是kotlin版本，1.0.9是ksp的真实版本，如果想使用其它版本，请点击[ksp版本列表](https://github.com/google/ksp/releases)
 
 
 # 2、相同点
