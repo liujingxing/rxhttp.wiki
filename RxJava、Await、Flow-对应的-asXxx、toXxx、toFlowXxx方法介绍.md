@@ -1,5 +1,5 @@
 
-# v3.0.0及以上版本
+# v3.1.0及以上版本
 
 <table>
   <tr>
@@ -232,35 +232,23 @@ RxHttp.get("/server/...")
 
 <td>
 
-```Java
-//普通下载
-RxHttp.get("/server/...")
-  .toDownloadAwait("本地绝对路径") {
-    //下载进度回调
-  }
-  ...
+```无，请使用Flow替代```
 
-//断点下载
-RxHttp.get("/server/...")
-  .toDownloadAwait("本地绝对路径", true) {
-    //下载进度回调
-  }
-  ...
-```
-</td>
 <td>
 
 ```Java
 //普通下载
 RxHttp.get("/server/...")
-  .toDownloadFlow("本地绝对路径") {
+  .toDownloadFlow("本地绝对路径")
+  .onProgress {
     //下载进度回调
   }
   ...
 
 //断点下载
 RxHttp.get("/server/...")
-  .toDownloadFlow("本地绝对路径", true) {
+  .toDownloadFlow("本地绝对路径", true)
+  .onProgress {
     //下载进度回调
   }
   ...
@@ -317,20 +305,17 @@ RxHttp.get("/server/...")
 
 <td>
 
-```Java
-//断点下载，普通下载第3个参数不传即可
-toDownloadAwait(Context, Uri, true) { 
-  //进度回调 
-}
-```
+```无，请使用Flow替代```
+
 </td>
 <td>
 
 ```Java
 //断点下载，普通下载第3个参数不传即可
-toDownloadFlow(Context, Uri, true) { 
-  //进度回调 
-}  
+toDownloadFlow(Context, Uri, true)
+  .onProgress { 
+     //进度回调 
+  }  
 ```
 </td>
 <td>
@@ -367,7 +352,8 @@ toDownloadObservable(Context, Uri, true)
 
 ```Java
 RxHttp.postXxx("")
-  .toFlow<T> {
+  .toFlow<T>()
+  .onProgress {
     //上传进度回调 
   }
   ...
