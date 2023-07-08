@@ -174,7 +174,8 @@
 
 ```Java
 RxHttp.get("/server/...")
-  .toAwait<OkResponse<User>>()
+  .toAwait<User>()
+  .toAwaitOkResponse()
   .awaitResult {
     val user = it.body()
     val response = it.raw()
@@ -186,7 +187,8 @@ RxHttp.get("/server/...")
 
 ```Java
 RxHttp.get("/server/...")
-  .toFlow<OkResponse<User>>()
+  .toFlow<User>()
+  .toFlowOkResponse()
   .collect {
     val user = it.body()
     val response = it.raw()
@@ -197,11 +199,9 @@ RxHttp.get("/server/...")
 <td>
 
 ```Java
-Type type = ParameterizedTypeImpl
-  .get(OkResponse.class, User.class);
-
 RxHttp.get("/server/...")
-  .<OkResponse<User>>toObservable(type)
+  .toObservable(User.class)
+  .toObservableOkResponse()
   .subscribe(res -> {
     User user = res.body()
     Response response = res.raw()
@@ -213,7 +213,8 @@ RxHttp.get("/server/...")
 
 ```Java
 RxHttp.get("/server/...")
-  .toObservable<OkResponse<User>>()
+  .toObservable<User>()
+  .toObservableOkResponse()
   .subscribe {
     val user = it.body()
     val response = it.raw()
@@ -230,7 +231,7 @@ RxHttp.get("/server/...")
 ```下载/断点下载/带进度下载```
 </td>
 
-<td>
+<td align="center">
 
 ```无，请使用Flow替代```
 
@@ -303,7 +304,7 @@ RxHttp.get("/server/...")
 ```Android 10下载/断点下载/带进度下载```
 </td>
 
-<td>
+<td align="center">
 
 ```无，请使用Flow替代```
 
