@@ -274,7 +274,7 @@ RxHttp.get("/server/...")
 RxHttp.get("/server/...")
   .toDownloadObservable("本地绝对路径")
   .onMainProgress(p -> {
-    //下载进度回调
+    //下载进度回调，亦可调用onProgress方法
   })
   ...
 
@@ -282,7 +282,7 @@ RxHttp.get("/server/...")
 RxHttp.get("/server/...")
   .toDownloadObservable("本地绝对路径", true)
   .onMainProgress(p -> {
-    //下载进度回调
+    //下载进度回调，亦可调用onProgress方法
   })
   ...
 ```
@@ -294,7 +294,7 @@ RxHttp.get("/server/...")
 RxHttp.get("/server/...")
   .toDownloadObservable("本地绝对路径")
   .onMainProgress {
-    //下载进度回调
+    //下载进度回调，亦可调用onProgress方法
   }
   ...
 
@@ -302,7 +302,7 @@ RxHttp.get("/server/...")
 RxHttp.get("/server/...")
   .toDownloadObservable("本地绝对路径", true)
   .onMainProgress {
-    //下载进度回调
+    //下载进度回调，亦可调用onProgress方法
   }
   ...
 ```
@@ -341,7 +341,9 @@ toDownloadFlow(Context, Uri, true)
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toDownloadObservable(Context, Uri, true) 
-//进度回调同上onMainProgress方法
+  onMainProgress(p -> {
+    //下载进度回调，亦可调用onProgress方法
+  })
 ```
 </td>
 <td>
@@ -349,7 +351,9 @@ toDownloadObservable(Context, Uri, true)
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toDownloadObservable(Context, Uri, true) 
-//进度回调同上onMainProgress方法
+  onMainProgress {
+    //下载进度回调，亦可调用onProgress方法
+  }
 ```
 </td>
 </tr>
@@ -383,7 +387,7 @@ RxHttp.postXxx("")
 RxHttp.postXxx("")
   .toObservableXxx(T.class)
   .onMainProgress(p -> { 
-    //上传进度回调 
+    //下载进度回调，亦可调用onProgress方法
   })      
   ...
 ```
@@ -394,7 +398,7 @@ RxHttp.postXxx("")
 RxHttp.postXxx("")
   .toObservableXxx<T>()
   .onMainProgress {
-    //上传进度回调 
+    //下载进度回调，亦可调用onProgress方法
   }
   ...
 ```
