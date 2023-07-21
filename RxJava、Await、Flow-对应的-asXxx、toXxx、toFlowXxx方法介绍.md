@@ -341,7 +341,7 @@ toDownloadFlow(Context, Uri, true)
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toDownloadObservable(Context, Uri, true) 
-  onMainProgress(p -> {
+  .onMainProgress(p -> {
     //下载进度回调，亦可调用onProgress方法
   })
 ```
@@ -351,7 +351,7 @@ toDownloadObservable(Context, Uri, true)
 ```Java
 //断点下载，普通下载第3个参数不传即可
 toDownloadObservable(Context, Uri, true) 
-  onMainProgress {
+  .onMainProgress {
     //下载进度回调，亦可调用onProgress方法
   }
 ```
