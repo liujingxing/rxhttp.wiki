@@ -233,7 +233,19 @@ RxHttp.get("/server/...")
 
 <td align="center">
 
-```无，请使用Flow替代```
+```Java
+//普通下载
+RxHttp.get("/server/...")
+  .toDownloadAwait("本地绝对路径")
+  ...
+
+//断点下载
+RxHttp.get("/server/...")
+  .toDownloadAwait("本地绝对路径", true)
+  ...
+
+//如需监听进度，请使用Flow实现
+```
 
 <td>
 
@@ -306,7 +318,12 @@ RxHttp.get("/server/...")
 
 <td align="center">
 
-```无，请使用Flow替代```
+```Java
+//断点下载，普通下载第3个参数不传即可
+toDownloadAwait(Context, Uri, true)
+
+//如需监听下载进度，请使用Flow实现
+```
 
 </td>
 <td>
