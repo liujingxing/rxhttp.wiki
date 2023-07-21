@@ -231,7 +231,7 @@ RxHttp.get("/server/...")
 ```下载/断点下载/带进度下载```
 </td>
 
-<td align="center">
+<td>
 
 ```Java
 //普通下载
@@ -316,7 +316,7 @@ RxHttp.get("/server/...")
 ```Android 10下载/断点下载/带进度下载```
 </td>
 
-<td align="center">
+<td>
 
 ```Java
 //断点下载，普通下载第3个参数不传即可
