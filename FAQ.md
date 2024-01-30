@@ -27,7 +27,7 @@
 
 ***[@DefaultDomain](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#defaultdomain)、[@Doman](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#domain)、[@Param](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89param)、[@Parser](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E9%AB%98%E7%BA%A7%E5%8A%9F%E8%83%BD#%E8%87%AA%E5%AE%9A%E4%B9%89parser)、[@OkClient](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#okclient)、[@Converter](https://github.com/liujingxing/okhttp-RxHttp/wiki/%E6%B3%A8%E8%A7%A3%E4%BD%BF%E7%94%A8#converter)***
 
-如果你使用`kapt/annotationProcessor`依赖`rxhttp-compiler`，则会在编译期间检索以上7个注解，如果一个注解都未检索到，就不会工作(ksp检索不到注解，照样工作)，也就不会生成RxHttp类；
+如果你使用`kapt/annotationProcessor`依赖`rxhttp-compiler`，则会在编译期间检索以上6个注解，如果一个注解都未检索到，就不会工作(ksp检索不到注解，照样工作)，也就不会生成RxHttp类；
 
 所以，如果你使用`kapt`依赖了`rxhttp-compiler`,则需要手动使用以上任一注解
 
