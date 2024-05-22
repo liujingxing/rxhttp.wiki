@@ -50,7 +50,7 @@ ksp/kapt/annotationProcessor 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.
 plugins {
     // ksp/kapt choose one
     // id 'kotlin-kapt'
-    id 'com.google.devtools.ksp' version '1.8.0-1.0.9'   //1.8.0为kotlin版本号，1.0.9为ksp版本号
+    id 'com.google.devtools.ksp' version 'x.x.x-x.x.x'   //x.x.x-x.x.x 为ksp版本号
 }
 dependencies {
    ksp/kapt 'com.github.liujingxing.rxhttp:rxhttp-compiler:x.x.x’ (x.x.x为具体版本号)
