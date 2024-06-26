@@ -88,7 +88,7 @@ dependencies {
 toObservableXxx方法内部是通过RxJava实现的，所以需要你单独依赖RxJava，并告知RxHttp你依赖的RxJava版本，如下：
 ```java
 dependencies {    
-    //rxjava2   (RxJava2/Rxjava3二选一，使用asXxx方法时必须)
+    //rxjava2   (RxJava2/Rxjava3二选一，使用toObservable系列方法时必须)
     implementation 'io.reactivex.rxjava2:rxjava:2.2.8'
     implementation 'io.reactivex.rxjava2:rxandroid:2.1.1'
     implementation 'com.github.liujingxing.rxlife2:rxlife-rxjava2:2.2.2' //管理RxJava2生命周期，页面销毁，关闭请求
