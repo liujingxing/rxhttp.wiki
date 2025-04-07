@@ -53,7 +53,7 @@ public static void init() {
 - Flow环境仅更改了下载系列方法，由`toFlow`改为`toDownloadFlow`
 
 
-以上详细更改，请查看[3.0 toObserableXxx/toAwait/toFlowxxx方法介绍](https://github.com/liujingxing/rxhttp/wiki/RxJava%E3%80%81Await%E3%80%81Flow-%E5%AF%B9%E5%BA%94%E7%9A%84-asXxx%E3%80%81toXxx%E3%80%81toFlowXxx%E6%96%B9%E6%B3%95%E4%BB%8B%E7%BB%8D)
+以上详细更改，请查看[3.0 toObserableXxx/toAwait/toFlowxxx方法介绍](https://github.com/liujingxing/rxhttp/wiki/RxJava%E3%80%81Await%E3%80%81Flow-%E5%AF%B9%E5%BA%94%E7%9A%84-toObservableXxx%E3%80%81toAwaitXxx%E3%80%81toFlowXxx%E6%96%B9%E6%B3%95%E4%BB%8B%E7%BB%8D)
 
 
 # 4、setOnParamAssembly公共参数回调更改
